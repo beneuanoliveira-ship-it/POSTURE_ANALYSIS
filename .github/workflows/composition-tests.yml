@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run platform regression tests
-        run: node --test tests/test_composition.cjs tests/test_app.cjs
+        run: node --test tests/test_composition.cjs tests/test_app.cjs tests/test_supabase_migration.cjs
