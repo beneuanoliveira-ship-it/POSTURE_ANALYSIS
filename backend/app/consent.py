@@ -35,6 +35,10 @@ class ConsentWorkflowDenied(Exception):
     """Raised when a sharing state transition is not authorized."""
 
 
+class ConsentWorkflowExpired(ConsentWorkflowDenied):
+    """Raised after persisting an expired authorization transition."""
+
+
 def _active_student_authority(
     session: Session, *, student_id: UUID, actor_user_id: UUID, now: datetime
 ) -> StudentIdentityAccess | None:
@@ -141,7 +145,16 @@ def confirm_student_authorization(
         raise ConsentWorkflowDenied("Authorization is not awaiting student confirmation")
     if grant.expires_at <= instant:
         grant.status = SharingStatus.EXPIRED
-        raise ConsentWorkflowDenied("Authorization invitation has expired")
+        session.add(AuditEvent(
+            organization_id=grant.source_organization_id,
+            actor_user_id=actor_user_id,
+            action="SHARING_INVITATION_EXPIRED",
+            resource_type="SHARING_AUTHORIZATION",
+            resource_id=grant.id,
+            metadata_minimal={"transition": "student_confirmation"},
+        ))
+        session.flush()
+        raise ConsentWorkflowExpired("Authorization invitation has expired")
 
     identity = _active_student_authority(
         session, student_id=grant.student_id, actor_user_id=actor_user_id, now=instant
@@ -178,7 +191,16 @@ def accept_sharing_invitation(
         raise ConsentWorkflowDenied("Authorization is not awaiting recipient acceptance")
     if grant.expires_at <= instant:
         grant.status = SharingStatus.EXPIRED
-        raise ConsentWorkflowDenied("Authorization invitation has expired")
+        session.add(AuditEvent(
+            organization_id=grant.recipient_organization_id,
+            actor_user_id=actor_user_id,
+            action="SHARING_INVITATION_EXPIRED",
+            resource_type="SHARING_AUTHORIZATION",
+            resource_id=grant.id,
+            metadata_minimal={"transition": "recipient_acceptance"},
+        ))
+        session.flush()
+        raise ConsentWorkflowExpired("Authorization invitation has expired")
 
     membership = session.scalar(
         select(OrganizationMembership).where(

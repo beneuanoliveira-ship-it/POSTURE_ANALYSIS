@@ -4,6 +4,7 @@ import pytest
 
 from app.consent import (
     ConsentWorkflowDenied,
+    ConsentWorkflowExpired,
     accept_sharing_invitation,
     confirm_student_authorization,
     create_sharing_invitation,
@@ -127,3 +128,36 @@ def test_other_user_cannot_revoke_authorization(db):
         revoke_student_authorization(
             db, authorization_id=grant.id, actor_user_id=recipient_member.user_id
         )
+
+
+def test_expired_student_confirmation_is_persisted_and_audited(db):
+    grant, student_user, _ = setup_invitation(db)
+    now = datetime.now(timezone.utc)
+    grant.expires_at = now - timedelta(seconds=1)
+    db.flush()
+    with pytest.raises(ConsentWorkflowExpired):
+        confirm_student_authorization(
+            db, authorization_id=grant.id, actor_user_id=student_user.id, now=now
+        )
+    assert grant.status == SharingStatus.EXPIRED
+    assert db.query(AuditEvent).filter_by(
+        resource_id=grant.id, action="SHARING_INVITATION_EXPIRED"
+    ).count() == 1
+
+
+def test_expired_recipient_acceptance_is_persisted_and_audited(db):
+    grant, student_user, recipient_member = setup_invitation(db)
+    confirm_student_authorization(
+        db, authorization_id=grant.id, actor_user_id=student_user.id
+    )
+    now = datetime.now(timezone.utc)
+    grant.expires_at = now - timedelta(seconds=1)
+    db.flush()
+    with pytest.raises(ConsentWorkflowExpired):
+        accept_sharing_invitation(
+            db, authorization_id=grant.id, actor_user_id=recipient_member.user_id, now=now
+        )
+    assert grant.status == SharingStatus.EXPIRED
+    assert db.query(AuditEvent).filter_by(
+        resource_id=grant.id, action="SHARING_INVITATION_EXPIRED"
+    ).count() == 1
