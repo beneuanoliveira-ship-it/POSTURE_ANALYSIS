@@ -159,6 +159,33 @@ as $$
   );
 $$;
 
+create or replace function public.create_organization(p_name text)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_org_id uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'Authentication required';
+  end if;
+  if p_name is null or length(trim(p_name)) < 1 or length(trim(p_name)) > 180 then
+    raise exception 'Invalid organization name';
+  end if;
+
+  insert into public.organizations (name, created_by)
+  values (trim(p_name), auth.uid())
+  returning id into v_org_id;
+
+  insert into public.organization_memberships (organization_id, user_id, role)
+  values (v_org_id, auth.uid(), 'admin');
+
+  return v_org_id;
+end;
+$;
+
 create or replace function public.can_access_student(p_org_id uuid, p_student_id uuid)
 returns boolean
 language sql
@@ -190,9 +217,9 @@ as $$
 $$;
 
 revoke all on function public.is_active_org_member(uuid, public.member_role[]) from public;
-revoke all on function public.can_access_student(uuid, uuid) from public;
+revoke all on function public.can_access_student(uuid, uuid) from public;\nrevoke all on function public.create_organization(text) from public;
 grant execute on function public.is_active_org_member(uuid, public.member_role[]) to authenticated;
-grant execute on function public.can_access_student(uuid, uuid) to authenticated;
+grant execute on function public.can_access_student(uuid, uuid) to authenticated;\ngrant execute on function public.create_organization(text) to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.organizations enable row level security;
@@ -263,7 +290,7 @@ create policy anamneses_insert_authorized on public.anamneses
     submitted_by = auth.uid()
     and public.can_access_student(organization_id, student_id)
     and (
-      exists (select 1 from public.students s where s.id = student_id and s.organization_id = organization_id and s.user_id = auth.uid())
+      exists (select 1 from public.students s where s.id = anamneses.student_id and s.organization_id = anamneses.organization_id and s.user_id = auth.uid())
       or public.is_active_org_member(organization_id, array['professional','admin']::public.member_role[])
     )
   );
