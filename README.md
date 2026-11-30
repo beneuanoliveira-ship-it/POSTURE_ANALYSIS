@@ -14,4 +14,4 @@ Protótipo experimental. Não é ferramenta diagnóstica nem substitui avaliaç�
 
 A beta demonstrativa está em preparação para publicação no GitHub Pages. Ela permite testar cadastros e registros com dados fictícios armazenados somente no navegador. Não possui autenticação, banco de dados remoto, sincronização ou compartilhamento entre instituições.
 
-Consulte [BETA.md](BETA.md) antes de testar. **Não insira dados pessoais ou de saúde reais.** A beta não está liberada para uso operacional ou diagnóstico.
+Consulte [BETA.md](BETA.md) antes de testar. A arquitetura proposta para autenticação, banco de dados, permissões e migração está em [docs/backend-architecture.md](docs/backend-architecture.md); ela ainda não representa uma integração ativa. **Não insira dados pessoais ou de saúde reais.** A beta não está liberada para uso operacional ou diagnóstico.
