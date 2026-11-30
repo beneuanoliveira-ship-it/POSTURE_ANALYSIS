@@ -53,11 +53,11 @@ def upgrade():
         pg_catalog.json_build_object('source_organization_id',v_assessment.organization_id,
           'modality',v_assessment.modality::text,'scope',v_grant.scope::text,'authorization_id',v_grant.id));
       RETURN QUERY SELECT v_assessment.id,v_assessment.organization_id,v_assessment.modality::text,
-        v_assessment.protocol_name,v_assessment.protocol_version,v_assessment.performed_at,v_grant.scope::text,
-        r.id, CASE WHEN v_grant.scope='READ_DETAILED' THEN r.variable_code ELSE NULL END,
-        CASE WHEN v_grant.scope='READ_DETAILED' THEN r.label ELSE NULL END,
+        v_assessment.protocol_name::text,v_assessment.protocol_version::text,v_assessment.performed_at,v_grant.scope::text,
+        r.id, CASE WHEN v_grant.scope='READ_DETAILED' THEN r.variable_code::text ELSE NULL END,
+        CASE WHEN v_grant.scope='READ_DETAILED' THEN r.label::text ELSE NULL END,
         CASE WHEN v_grant.scope='READ_DETAILED' THEN r.value ELSE NULL END,
-        CASE WHEN v_grant.scope='READ_DETAILED' THEN r.unit ELSE NULL END,
+        CASE WHEN v_grant.scope='READ_DETAILED' THEN r.unit::text ELSE NULL END,
         CASE WHEN v_grant.scope='READ_DETAILED' THEN r.origin::text ELSE NULL END
       FROM (SELECT 1) seed LEFT JOIN public.assessment_results r
         ON r.assessment_id=v_assessment.id AND r.organization_id=v_assessment.organization_id;
