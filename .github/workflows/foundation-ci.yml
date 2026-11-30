@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: foundation-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-and-smoke-test:
     runs-on: ubuntu-latest
@@ -64,7 +68,7 @@ jobs:
       - name: Verify OpenAPI documentation
         run: |
           curl --fail --silent http://127.0.0.1:8000/openapi.json > /tmp/openapi.json
-          python -c "import json; data=json.load(open('/tmp/openapi.json')); assert data['info']['title'] == 'POSTURE_ANALYSIS'"
+          python -c "import json; data=json.load(open('/tmp/openapi.json')); assert data['info']['title'] == 'POSTURE_ANALYSIS API'"
 
       - name: Show service logs on failure
         if: failure()
