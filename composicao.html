@@ -145,7 +145,7 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
 const KEY='posture_analysis_mvp_v1';let db;try{db=JSON.parse(localStorage.getItem(KEY))||{students:[],assessments:[]}}catch(e){db={students:[],assessments:[]}}
 const $=id=>document.getElementById(id);const now=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};$('skDate').value=now();$('biaDate').value=now();
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function fillStudents(){['skStudent','biaStudent'].forEach(id=>{$(id).innerHTML='<option value="">Selecione um aluno</option>'+db.students.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join('')})}
+function fillStudents(){const requested=new URLSearchParams(location.search).get('studentId');['skStudent','biaStudent'].forEach(id=>{$(id).innerHTML='<option value="">Selecione um aluno</option>'+db.students.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join('');if(requested&&db.students.some(s=>s.id===requested))$(id).value=requested;})}
 function refreshHistory(){
  const all=db.assessments.filter(x=>x.modality==='composition').sort((x,y)=>y.date.localeCompare(x.date));
  const sel=$('historyStudent');if(sel){const keep=sel.value;sel.innerHTML='<option value="">Todos os alunos</option>'+db.students.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join('');sel.value=keep;}
