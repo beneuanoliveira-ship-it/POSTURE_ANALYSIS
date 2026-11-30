@@ -38,8 +38,26 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
 .out{border-radius:13px;padding:18px;border-color:#e4ebf5;background:#f8faff}.source{line-height:1.8}
 @media(max-width:760px){.wrap{padding:25px 15px 45px}.head h1{font-size:26px}.panel{padding:17px}}
 </style>
+
+<style id="unified-design-v2">
+:root{--navy:#0a1b33;--blue:#3569e8;--bg:#f5f7fb;--ink:#14243d;--muted:#75849a;--line:#e5ebf4;--shadow:0 14px 38px rgba(18,39,70,.055)}
+body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 85% 0%,#eaf0ff 0,transparent 35%),#f5f7fb;color:var(--ink);letter-spacing:-.015em}
+.top{height:74px;position:sticky;top:0;z-index:20;background:#ffffffdf;backdrop-filter:blur(16px);padding:0 max(18px,calc((100vw - 1320px)/2));border-bottom:1px solid #e8edf5}
+.brand{font:800 13px Manrope,sans-serif;letter-spacing:.04em}.brand small{font:700 8px 'DM Sans',sans-serif;letter-spacing:.15em;color:#8492a7}
+.wrap{max-width:1320px;padding:38px 26px 70px}
+.head{align-items:center;margin-bottom:25px}.eyebrow{letter-spacing:.17em}.head h1{font:800 clamp(28px,3vw,36px) Manrope,sans-serif;letter-spacing:-.055em;margin:8px 0;color:#0c203b}.head p{font-size:12px;line-height:1.7;max-width:680px}
+.btn{border-radius:11px;padding:11px 15px;font-size:10px}.primary{background:linear-gradient(120deg,#3d77f1,#285bd0);box-shadow:0 7px 18px #3569e82b}
+.panel{border:1px solid #e7edf5;border-radius:18px;padding:23px;box-shadow:0 12px 34px rgba(21,44,77,.045);margin-bottom:17px}
+.panel h2{font:750 15px Manrope,sans-serif;letter-spacing:-.025em}.sub{font-size:10px;line-height:1.6;color:#8492a7}
+.tabs{gap:8px}.tab{border-radius:10px;padding:10px 14px;font-size:10px;transition:.15s}.tab.active{background:#eaf1ff;border-color:#cbdaf8;color:#2858b8;box-shadow:inset 0 0 0 1px #dbe6ff}
+.grid{gap:15px}.field{gap:7px}.field label{font-size:10px;color:#526681}.field input,.field select,.field textarea{border:1px solid #dfe7f1;border-radius:11px;padding:12px 13px;font-size:11px;background:#fbfcfe}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#80a4f5;box-shadow:0 0 0 4px #3569e815;background:white}
+.notice{border-radius:14px;padding:15px 17px;font-size:11px;line-height:1.75}
+.resultbox{border-radius:14px;padding:17px;background:linear-gradient(180deg,#fff,#f9fbff);border-color:#e6edf7}.resultbox b{font:800 26px Manrope,sans-serif}
+@media(max-width:760px){.wrap{padding:25px 15px 48px}.head{display:block}.head .btn{margin-top:14px}.panel{padding:16px}.top{padding:0 15px}}
+</style>
 </head><body>
-<header class="top"><div class="brand">POSTURE_ANALYSIS <small>BODY COMPOSITION MODULE</small></div><a class="btn" href="app.html">← Voltar à plataforma</a></header>
+<header class="top"><div class="brand">POSTURE_ANALYSIS <small>BODY COMPOSITION · BETA 0.1</small></div><div style="display:flex;gap:9px;align-items:center"><a class="btn" href="index.html">Página inicial</a><a class="btn" href="app.html">← Plataforma</a></div></header>
 <main class="wrap">
 <div class="head"><div><div class="eyebrow">MÓDULO 03 · AVALIAÇÃO FÍSICA</div><h1>Composição corporal</h1><p>Antropometria, estimativas por dobras cutâneas e interpretação contextualizada de bioimpedância, com histórico integrado ao cadastro do aluno.</p></div></div>
 <div class="notice"><b>Como funciona:</b> as equações produzem estimativas e dependem da população em que foram desenvolvidas. A bioimpedância também utiliza modelos específicos do equipamento. Resultados não são diagnósticos e não devem ser comparados entre aparelhos ou protocolos diferentes sem validação.</div>
