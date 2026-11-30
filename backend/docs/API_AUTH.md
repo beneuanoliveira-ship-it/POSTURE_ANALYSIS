@@ -25,7 +25,8 @@ Replace `posture_api` with the actual role name. Do not grant this function to a
 
 ## Routes
 
-- `GET /health` — reports whether required configuration is present; it is not a full dependency health check.
+- `GET /health` — liveness probe; confirms that the API process is responding, not that dependencies are available.
+- `GET /ready` — readiness probe; returns `503` when OIDC/database configuration is incomplete or PostgreSQL cannot answer `SELECT 1`.
 - `POST /v1/sharing/invitations` — create a consent invitation.
 - `POST /v1/sharing/{authorization_id}/confirm` — student/representative confirmation after identity verification is provisioned.
 - `POST /v1/sharing/{authorization_id}/accept` — recipient organization acceptance.
