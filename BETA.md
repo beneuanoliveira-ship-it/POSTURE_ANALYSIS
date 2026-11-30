@@ -42,3 +42,10 @@ Os dados ficam no armazenamento local do navegador. Limpar os dados do site, tro
 - Uso operacional com dados reais de saúde.
 
 A beta não representa liberação para produção. A ativação de dados reais depende da conclusão e revisão de segurança, privacidade, LGPD, autenticação, autorização, infraestrutura e testes.
+
+
+## Jornada demonstrativa do aluno (em revisão)
+
+A branch de desenvolvimento inclui uma página separada de cadastro e anamnese inicial (`aluno.html`) com perguntas de rotina/atividade, triagem de situações que exigem revisão profissional e seleção de objetivos. O direcionamento é educativo e não libera testes nem constitui triagem clínica validada.
+
+Esta página não persiste respostas e não possui autenticação. Use somente dados fictícios. A matriz de desenho e as pendências de validação estão em [docs/student-intake-routing-matrix.md](docs/student-intake-routing-matrix.md). A jornada ainda não está disponível na versão principal enquanto a revisão desta alteração não for concluída.
