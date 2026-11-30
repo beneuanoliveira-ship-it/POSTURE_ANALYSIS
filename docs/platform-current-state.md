@@ -28,6 +28,12 @@ Esta publicação é um protótipo demonstrativo. Os dados ficam no armazenament
 O workflow **Platform regression tests** executa os testes das equações de composição e a verificação sintática/estrutural do JavaScript do aplicativo integrado. Um teste automatizado aprovado não substitui validação científica externa, teste de usabilidade ou avaliação de segurança.
 
 
+## Rastreabilidade dos registros — desenvolvimento
+
+Nos formulários da branch de desenvolvimento, a identificação do profissional responsável passou a ser obrigatória nos registros posturais, cardiorrespiratórios, de dobras cutâneas e de bioimpedância. O nome é armazenado junto ao registro e exibido nos detalhes/relatório da avaliação. Isso melhora a rastreabilidade básica, mas não equivale a autenticação: o nome digitado não comprova a identidade de quem registrou, não gera assinatura eletrônica e não cria trilha de auditoria inviolável.
+
+Campos de protocolo, equipamento, modelo, tecnologia, configuração e condições de coleta continuam dependentes do preenchimento do profissional. Quando esses metadados não estão presentes, a comparação longitudinal correspondente é bloqueada ou deve ser interpretada com cautela; a ausência de um campo não deve ser tratada como equivalência metodológica.
+
 ## Jornada do aluno — desenvolvimento
 
 Foi criada em branch separada uma jornada demonstrativa de cadastro, anamnese contextual e direcionamento por objetivos. Ela não persiste respostas, não faz triagem clínica validada, não calcula aptidão e não libera testes de esforço. Ver [matriz de anamnese e direcionamento](student-intake-routing-matrix.md). A funcionalidade aguarda revisão e não integra a versão principal publicada.
