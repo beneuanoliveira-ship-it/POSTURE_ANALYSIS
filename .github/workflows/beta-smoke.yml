@@ -72,4 +72,4 @@ jobs:
         run: |
           grep -q "BETA 0.1" app.html
           grep -q "Use exclusivamente dados fictícios" app.html
-          grep -q "Acessar beta 0.1" index.html
+          grep -q "Acessar plataforma" index.html
