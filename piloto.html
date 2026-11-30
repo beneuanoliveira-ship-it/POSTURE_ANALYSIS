@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POSTURE_ANALYSIS · Piloto automático</title>
+<meta name="description" content="Protótipo exploratório de análise postural por visão computacional.">
+<style>
+:root{--navy:#0b1f3a;--blue:#1769aa;--bg:#f3f6fb;--ink:#172437;--muted:#65758b;--line:#e0e7f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#081c38,#1769aa);color:white;padding:28px 20px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}h1{margin:0;font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}.subtitle{color:#d8e9fb;margin-top:7px}
+main{padding:22px 0 48px}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 18px;box-shadow:0 8px 28px #12213d0a}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:18px 0 10px}
+.pill{font-size:12px;font-weight:750;border-radius:99px;padding:6px 10px;background:#eaf2fb;color:#15528a}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.view{border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.view-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}.view-head b{font-size:14px}
+input[type=file]{width:100%;font-size:13px}.stage{margin-top:10px;background:#101d2e;border-radius:10px;overflow:hidden;min-height:130px;display:grid;place-items:center;color:#9eacc0}.stage canvas{width:100%;height:auto;display:block}.empty{padding:35px 8px;text-align:center;font-size:13px}
+button{border:0;border-radius:11px;padding:12px 18px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#eaf0f7;color:#18314e}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{padding:12px 14px;border-radius:11px;background:#edf3fa;color:#29435f;margin-top:14px}.status.good{background:#eaf7ef;color:#17623a}.status.warn{background:#fff5df;color:#825a12}
+.note{border-left:4px solid var(--blue);background:#f1f6fc;padding:12px 14px;border-radius:8px;color:#38516c;font-size:13px;line-height:1.5;margin-top:14px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;padding:14px}.metric small{color:var(--muted);display:block;line-height:1.4}.metric strong{display:block;font-size:24px;margin:5px 0}.metric em{font-style:normal;font-size:11px;color:#7a8798}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:#607086;background:#f7f9fc}
+.hidden{display:none!important}.muted{color:var(--muted)}.footer{text-align:center;color:#77869a;font-size:12px;padding:22px}
+@media(max-width:720px){.views{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}}
+@media(max-width:420px){.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="topline"><div><h1>POSTURE_ANALYSIS</h1><div class="subtitle">Piloto automático · demonstração técnica</div></div><span class="pill">VERSÃO EXPERIMENTAL</span></div></div></header>
+<main class="wrap">
+<section class="panel">
+<div class="topline"><h2>1. Envie as quatro vistas</h2><span class="muted" id="modelBadge">Preparando IA…</span></div>
+<p class="muted">Use fotografias de corpo inteiro, com boa iluminação, câmera nivelada e pessoa centralizada. O processamento acontece no navegador.</p>
+<div class="views" id="views">
+<div class="view" data-view="anterior"><div class="view-head"><b>Vista anterior (ANT)</b><span class="pill">Frontal</span></div><input type="file" accept="image/*" aria-label="Fotografia anterior" id="file-anterior"><div class="stage" id="stage-anterior"><div class="empty">Aguardando fotografia anterior</div></div></div>
+<div class="view" data-view="posterior"><div class="view-head"><b>Vista posterior (POST)</b><span class="pill">Dorsal</span></div><input type="file" accept="image/*" aria-label="Fotografia posterior" id="file-posterior"><div class="stage" id="stage-posterior"><div class="empty">Aguardando fotografia posterior</div></div></div>
+<div class="view" data-view="direita"><div class="view-head"><b>Lateral direita (LAT_R)</b><span class="pill">Perfil</span></div><input type="file" accept="image/*" aria-label="Fotografia lateral direita" id="file-direita"><div class="stage" id="stage-direita"><div class="empty">Aguardando fotografia lateral direita</div></div></div>
+<div class="view" data-view="esquerda"><div class="view-head"><b>Lateral esquerda (LAT_L)</b><span class="pill">Perfil</span></div><input type="file" accept="image/*" aria-label="Fotografia lateral esquerda" id="file-esquerda"><div class="stage" id="stage-esquerda"><div class="empty">Aguardando fotografia lateral esquerda</div></div></div>
+</div>
+<div class="actions"><button id="run" disabled>Carregando modelo de IA…</button><button class="secondary" id="clear">Limpar imagens</button></div>
+<div class="status" id="status">Inicializando o detector de pose…</div>
+<div class="note"><b>Importante:</b> este piloto demonstra detecção genérica de pose. Pontos de ombro, quadril e joelho do modelo são referências corporais computacionais, não confirmação de acrômio, EIAS, C7 ou outras estruturas anatômicas. Os resultados não são diagnóstico, laudo ou validação científica.</div>
+</section>
+<section class="panel hidden" id="resultsPanel">
+<div class="topline"><h2>2. Resultado da detecção</h2><span class="pill" id="detectedCount">0/4 vistas</span></div>
+<div class="results" id="metrics"></div>
+<h3>Detalhamento dos pontos identificados</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Vista</th><th>Ponto computacional</th><th>Visibilidade do modelo</th><th>Coordenada normalizada</th></tr></thead><tbody id="pointRows"></tbody></table></div>
+<div class="note">A confiança exibida é a estimativa de visibilidade/confiança fornecida pelo modelo, não uma probabilidade de acerto anatômico. As medidas angulares são projeções 2D e podem sofrer influência de rotação, perspectiva, posicionamento e enquadramento.</div>
+</section>
+<section class="panel">
+<h2>3. O que este piloto permite observar?</h2>
+<div class="results">
+<div class="metric"><b>Detecção</b><small>Se o modelo encontra uma pose nas fotografias enviadas.</small></div>
+<div class="metric"><b>Visualização</b><small>Se os pontos e conexões aparecem corretamente sobre a imagem.</small></div>
+<div class="metric"><b>Limitações</b><small>Quais vistas ou pontos apresentam baixa visibilidade ou falha.</small></div>
+</div>
+<p class="muted" style="font-size:13px;margin-top:14px">Esta versão não usa avaliadores, não calcula o Portland, não produz escore global e não afirma validade das medidas. Ela serve apenas para uma primeira demonstração funcional.</p>
+</section>
+</main>
+<div class="footer">POSTURE_ANALYSIS · protótipo técnico exploratório</div>
+<script type="module">
+import { PoseLandmarker, FilesetResolver, DrawingUtils } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/+esm";
+const views=[["anterior","Vista anterior"],["posterior","Vista posterior"],["direita","Lateral direita"],["esquerda","Lateral esquerda"]];
+const names={0:"Nariz",7:"Orelha esquerda",8:"Orelha direita",11:"Ombro esquerdo",12:"Ombro direito",13:"Cotovelo esquerdo",14:"Cotovelo direito",15:"Punho esquerdo",16:"Punho direito",23:"Quadril esquerdo",24:"Quadril direito",25:"Joelho esquerdo",26:"Joelho direito",27:"Tornozelo esquerdo",28:"Tornozelo direito",29:"Calcanhar esquerdo",30:"Calcanhar direito",31:"Pé esquerdo",32:"Pé direito"};
+const keyIds=[0,7,8,11,12,13,14,15,16,23,24,25,26,27,28,29,30,31,32];
+const state={};let detector=null;
+const $=id=>document.getElementById(id);
+function setStatus(msg,kind=""){ $("status").textContent=msg;$("status").className="status "+kind; }
+function angle(a,b,c){const u=[a.x-b.x,a.y-b.y],v=[c.x-b.x,c.y-b.y],den=Math.hypot(...u)*Math.hypot(...v);if(!den)return null;return Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/den)))*180/Math.PI;}
+function tilt(a,b){let deg=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;while(deg>90)deg-=180;while(deg< -90)deg+=180;return Math.abs(deg);}
+function mid(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,visibility:Math.min(a.visibility??0,b.visibility??0)};}
+function draw(img,lms,canvas){const ctx=canvas.getContext("2d");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;ctx.drawImage(img,0,0);if(lms){const util=new DrawingUtils(ctx);util.drawConnectors(lms,PoseLandmarker.POSE_CONNECTIONS,{color:"#35d07f",lineWidth:Math.max(2,canvas.width/500)});util.drawLandmarks(lms,{color:"#42a5ff",lineWidth:1,radius:Math.max(3,canvas.width/180)});}}
+async function init(){try{const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm");const model="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";try{detector=await PoseLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:model,delegate:"GPU"},runningMode:"IMAGE",numPoses:1,minPoseDetectionConfidence:.45,minPosePresenceConfidence:.45,minTrackingConfidence:.45});}catch{detector=await PoseLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:model,delegate:"CPU"},runningMode:"IMAGE",numPoses:1,minPoseDetectionConfidence:.45,minPosePresenceConfidence:.45,minTrackingConfidence:.45});}$("modelBadge").textContent="Modelo carregado";$("run").disabled=false;$("run").textContent="Executar análise automática";setStatus("Modelo carregado. Envie uma ou mais fotografias para começar.","good");}catch(e){$("modelBadge").textContent="Falha ao carregar";setStatus("Não foi possível carregar a IA: "+e.message+". Verifique a conexão e recarregue a página.","warn");}}
+for(const [id,label] of views){$("file-"+id).addEventListener("change",e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith("image/")){setStatus("Selecione um arquivo de imagem válido.","warn");return;}const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{state[id]={file,img,url,result:null};$("stage-"+id).innerHTML="";const canvas=document.createElement("canvas");canvas.style.width="100%";canvas.style.height="auto";$("stage-"+id).appendChild(canvas);draw(img,null,canvas);setStatus(label+" carregada. Execute a análise quando estiver pronto.");};img.onerror=()=>setStatus("Não foi possível abrir esta imagem.","warn");img.src=url;});}
+$("clear").addEventListener("click",()=>{for(const [id] of views){if(state[id]?.url)URL.revokeObjectURL(state[id].url);delete state[id];$("file-"+id).value="";$("stage-"+id).innerHTML='<div class="empty">Aguardando fotografia</div>';} $("resultsPanel").classList.add("hidden");setStatus("Imagens removidas. Envie novas fotografias.");});
+function metricsFor(id,lm){const p=i=>lm[i];const vis=keyIds.map(i=>p(i)?.visibility??0).filter(v=>v>0);const avg=vis.length?vis.reduce((a,b)=>a+b,0)/vis.length:0;const shoulder=mid(p(11),p(12)),hip=mid(p(23),p(24));const vals=[];if(["anterior","posterior"].includes(id)){vals.push(["Inclinação da linha dos ombros",tilt(p(11),p(12))]);vals.push(["Inclinação da linha dos quadris",tilt(p(23),p(24))]);vals.push(["Ângulo joelho esquerdo",angle(p(23),p(25),p(27))]);vals.push(["Ângulo joelho direito",angle(p(24),p(26),p(28))]);}else{const left=(p(11).visibility+p(23).visibility+p(25).visibility+p(27).visibility)>(p(12).visibility+p(24).visibility+p(26).visibility+p(28).visibility);const s=p(left?11:12),h=p(left?23:24),k=p(left?25:26),a=p(left?27:28);const vertical=Math.abs(Math.atan2(s.x-h.x,h.y-s.y)*180/Math.PI);vals.push(["Inclinação projetada do tronco",vertical]);vals.push(["Ângulo projetado do joelho",angle(h,k,a)]);}
+return {avg,vals,shoulder,hip};}
+$("run").addEventListener("click",async()=>{const loaded=views.filter(([id])=>state[id]);if(!loaded.length){setStatus("Envie pelo menos uma fotografia.","warn");return;}if(!detector)return;$("run").disabled=true;$("run").textContent="Analisando…";setStatus("Executando detecção de pose…");try{for(const [id,label] of loaded){const item=state[id];const result=detector.detect(item.img);const lm=result.landmarks?.[0]||null;item.result={lm,metrics:lm?metricsFor(id,lm):null};const canvas=$("stage-"+id).querySelector("canvas");draw(item.img,lm,canvas);const badge=document.querySelector('[data-view="'+id+'"] .pill');badge.textContent=lm?"Pose detectada":"Não detectada";}render();setStatus("Análise concluída. Confira os pontos sobre as imagens e as limitações abaixo.","good");}catch(e){console.error(e);setStatus("Erro na análise: "+e.message,"warn");}finally{$("run").disabled=false;$("run").textContent="Executar análise automática";}});
+function render(){const loaded=views.filter(([id])=>state[id]);$("resultsPanel").classList.remove("hidden");$("detectedCount").textContent=loaded.filter(([id])=>state[id].result?.lm).length+"/"+loaded.length+" detectadas";let cards="",rows="";for(const [id,label] of loaded){const r=state[id].result;if(!r?.lm){cards+='<div class="metric"><b>'+label+'</b><strong>Sem detecção</strong><small>O modelo não encontrou uma pose utilizável.</small></div>';continue;}const pct=Math.round(r.metrics.avg*100);cards+='<div class="metric"><b>'+label+'</b><strong>'+pct+'%</strong><small>Visibilidade média dos pontos-chave selecionados pelo modelo.</small></div>';for(const i of keyIds){const p=r.lm[i];if(!p)continue;rows+='<tr><td>'+label+'</td><td>'+names[i]+'</td><td>'+Math.round((p.visibility??0)*100)+'%</td><td>'+p.x.toFixed(3)+', '+p.y.toFixed(3)+'</td></tr>';}}
+$("metrics").innerHTML=cards||'<div class="metric">Nenhum resultado.</div>';$("pointRows").innerHTML=rows||'<tr><td colspan="4">Nenhum ponto disponível.</td></tr>';}
+init();
+</script>
+</body></html>
