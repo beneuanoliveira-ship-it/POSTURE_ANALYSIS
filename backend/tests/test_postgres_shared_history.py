@@ -33,7 +33,7 @@ def test_shared_history_requires_consent_redacts_summary_and_honors_revocation()
             s.add_all([m1,m2]); s.flush()
             s.add_all([StudentOrganizationLink(student_id=student.id,organization_id=src.id,status=RecordStatus.ACTIVE),
               StudentOrganizationLink(student_id=student.id,organization_id=dst.id,status=RecordStatus.ACTIVE)])
-            a=Assessment(organization_id=src.id,student_id=student.id,created_by_membership_id=m1.id,
+            s.flush()\n            a=Assessment(organization_id=src.id,student_id=student.id,created_by_membership_id=m1.id,
               modality=AssessmentModality.POSTURAL,status=AssessmentStatus.COMPLETED,
               protocol_name="Postural protocol",protocol_version="1",performed_at=now,
               input_schema_version="1",raw_data={"private_capture":"never expose"})
