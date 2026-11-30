@@ -93,6 +93,9 @@ def require_shared_assessment_access(
             StudentDataSharingAuthorization.status == SharingStatus.ACTIVE,
             StudentDataSharingAuthorization.revoked_at.is_(None),
             StudentDataSharingAuthorization.granted_at.is_not(None),
+            StudentDataSharingAuthorization.authorized_by_user_id.is_not(None),
+            StudentDataSharingAuthorization.accepted_by_user_id.is_not(None),
+            StudentDataSharingAuthorization.consent_text_version.is_not(None),
         )
     ).all()
 
