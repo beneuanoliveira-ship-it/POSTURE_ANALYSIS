@@ -142,6 +142,9 @@ jobs:
           grep -q "Consultar versão anterior" app.html
           grep -q "assessmentDetails(x.previousRecord" app.html
           grep -q "assessmentFieldLabel(key)" app.html
+          grep -q "function restoreAssessmentVersion(id,index)" app.html
+          grep -q "Restaurar esta versão" app.html
+          grep -q "Estado substituído por restauração de versão anterior" app.html
           grep -q "Consultar versão anterior" app.html
           grep -q "Dobras cutâneas (mm; separadas por vírgula)" app.html
           grep -q "VO₂ relativo" app.html
