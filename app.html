@@ -222,7 +222,7 @@ function renderStudentProfile(s){
  const goalNames={cardio:'Condicionamento cardiorrespiratório',body:'Composição corporal',posture:'Postura e movimento',fitness:'Aptidão física geral',progress:'Acompanhamento da evolução'};
  const riskNames={cardiac:'Condição cardiovascular conhecida ou orientação para evitar esforço',pressure:'Pressão não controlada ou condição metabólica relevante',symptoms:'Sintomas durante o esforço',injury:'Lesão, dor ou limitação musculoesquelética',pregnancy:'Condição que requer orientação individualizada'};
  const rows=[];
- const add=(k,v)=>{if(v!==undefined&&v!==null&&v!=='')rows.push('<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>')};
+ const add=(k,v)=>{if(v!==undefined&&v!==null&&v!=='')rows.push('<div class="stat"><small>'+esc(k)+'</small><b style="font-size:12px;line-height:1.45">'+esc(v)+'</b></div>')};
  add('Idade',p.age?p.age+' anos':'');add('Sexo de referência',labels.sex[p.sex]||p.sex);add('Massa corporal',p.weightKg?p.weightKg+' kg':'');add('Estatura',p.heightCm?p.heightCm+' cm':'');
  add('Prática atual',labels.activity[a.activity]||a.activity);add('Experiência',labels.experience[a.experience]||a.experience);add('Frequência semanal',labels.frequency[a.frequency]||a.frequency);add('Duração por sessão',labels.duration[a.duration]||a.duration);add('Atividade mais frequente',a.exerciseType);add('Sono habitual',labels.sleep[a.sleep]||a.sleep);add('Rotina diária',a.routine);
  add('Objetivos declarados',(a.goals||[]).map(g=>goalNames[g]||g).join(' · '));add('Avaliação de interesse',p.focus||'');
