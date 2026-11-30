@@ -25,6 +25,7 @@ jobs:
       - name: Run static migration assertions
         run: node --test tests/test_supabase_migration.cjs
       - name: Set up Supabase CLI
+        id: setup-supabase-cli
         uses: supabase/setup-cli@v1
         with:
           version: latest
@@ -33,5 +34,5 @@ jobs:
       - name: Apply migrations to disposable local database
         run: supabase db reset
       - name: Stop disposable local Supabase stack
-        if: always()
+        if: always() && steps.setup-supabase-cli.outcome == 'success'
         run: supabase stop
