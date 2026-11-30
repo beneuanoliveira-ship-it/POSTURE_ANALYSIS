@@ -144,6 +144,6 @@ test('histórico mostra tendências por método/equipamento sem misturar modalid
     { date: '2026-01-15T10:00', data: { device: 'BIA A', model: 'X', fat: '19.1' } }
   ]);
   assert.match(host.innerHTML, /Jackson &amp; Pollock 3/);
-  assert.match(host.innerHTML, /BIA · BIA A X/);
+  assert.match(host.innerHTML, /Bioimpedância · BIA A X/);
   assert.match(host.innerHTML, /-0.8 pontos percentuais/);
 });
