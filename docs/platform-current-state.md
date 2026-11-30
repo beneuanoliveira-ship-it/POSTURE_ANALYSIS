@@ -36,7 +36,7 @@ Campos de protocolo, equipamento, modelo, tecnologia, configuração e condiçõ
 
 ## Jornada do aluno — desenvolvimento
 
-Foi criada em branch separada uma jornada demonstrativa de cadastro, anamnese contextual e direcionamento por objetivos. Ela não persiste respostas, não faz triagem clínica validada, não calcula aptidão e não libera testes de esforço. Ver [matriz de anamnese e direcionamento](student-intake-routing-matrix.md). A funcionalidade aguarda revisão e não integra a versão principal publicada.
+Foi criada em branch separada uma jornada demonstrativa de cadastro, anamnese contextual e direcionamento por objetivos. Ao concluir, o perfil e as respostas são gravados no armazenamento local compartilhado com o painel profissional no mesmo navegador e origem; o aluno pode concluir o cadastro sem inserir resultados. Não há envio para servidor, autenticação ou sincronização entre dispositivos. A jornada não faz triagem clínica validada, não calcula aptidão e não libera testes de esforço. Ver [matriz de anamnese e direcionamento](student-intake-routing-matrix.md). A funcionalidade aguarda revisão e não integra a versão principal publicada.
 
 ## Controle de qualidade dos registros — desenvolvimento
 
