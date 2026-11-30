@@ -1,0 +1,28 @@
+# Estado funcional da plataforma — POSTURE_ANALYSIS
+
+## O que está disponível no MVP publicado
+
+- Cadastro e edição de alunos.
+- Registro manual de avaliações posturais e cardiorrespiratórias.
+- Módulo de composição corporal com Jackson & Pollock (3 e 7 dobras), Durnin & Womersley (4 dobras), conversão de Siri e registro contextualizado de bioimpedância.
+- Histórico integrado por aluno.
+- Exportação e importação de backup JSON no navegador.
+- Relatório imprimível de uma avaliação e relatório consolidado do histórico do aluno.
+- Painel de evolução que só agrupa séries identificadas pelo mesmo tipo de teste/origem ou pela mesma equação de dobras/equipamento de bioimpedância. A interface avisa que a comparação ainda depende da padronização real do protocolo.
+
+## Limites científicos e técnicos
+
+- Resultados de dobras são estimativas derivadas de equações e da conversão de Siri; não são medidas diretas.
+- Resultados de bioimpedância são valores estimados pelo equipamento. As verificações de consistência são aritméticas/descritivas, sem limiares clínicos universais.
+- O painel de evolução não demonstra validade longitudinal: agrupar método e origem é apenas um filtro mínimo. O profissional ainda deve confirmar equipamento, protocolo, avaliador, preparação, condições ambientais e qualidade das medidas.
+- O módulo cardiorrespiratório registra valores e origens, mas ainda não executa equações de VO₂ nem processa arquivos brutos de analisadores metabólicos.
+- O módulo postural atual é registro manual na aplicação integrada; não deve ser confundido com uma análise anatômica validada.
+- A interpretação de bioimpedância é baseada em regras transparentes. Não existe conexão com IA generativa nesta versão.
+
+## Privacidade e uso
+
+Esta publicação é um protótipo demonstrativo. Os dados ficam no armazenamento local do navegador e não são sincronizados entre dispositivos ou profissionais. Não inserir dados pessoais ou de saúde reais. Antes de qualquer operação real são necessários, no mínimo, autenticação, autorização por função/equipe, banco de dados seguro, criptografia, trilha de auditoria, política de retenção e descarte, backups testados, gestão de incidentes e revisão de conformidade com a LGPD.
+
+## Testes automatizados
+
+O workflow **Platform regression tests** executa os testes das equações de composição e a verificação sintática/estrutural do JavaScript do aplicativo integrado. Um teste automatizado aprovado não substitui validação científica externa, teste de usabilidade ou avaliação de segurança.
