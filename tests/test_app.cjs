@@ -60,3 +60,10 @@ test('revisão da anamnese exige responsável e mantém histórico de revisões'
   assert.ok(html.includes('history.push({status:previous.status'));
   assert.ok(html.includes('Histórico de revisões'));
 });
+
+
+test('edição dos dados administrativos preserva anamnese e revisão profissional', () => {
+  const html = fs.readFileSync('app.html', 'utf8');
+  assert.ok(html.includes('existing=id?db.students.find(s=>s.id===id):null'));
+  assert.ok(html.includes('...(existing||{})'));
+});
