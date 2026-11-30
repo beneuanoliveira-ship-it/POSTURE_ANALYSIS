@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POSTURE_ANALYSIS | Jornada do aluno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1b33;--blue:#3569e8;--cyan:#19a6b8;--bg:#f4f7fc;--ink:#172943;--muted:#74839a;--line:#e4ebf4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#e5efff 0,transparent 34%),var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.top{background:linear-gradient(110deg,#08172d,#12345d);color:white;padding:18px max(20px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:800 12px Manrope;letter-spacing:.06em}.brand small{display:block;color:#a9c2e2;font:600 8px 'DM Sans';letter-spacing:.18em;margin-top:4px}.top a{font-size:11px;color:#d9e7fa}.wrap{width:min(1000px,calc(100% - 32px));margin:28px auto 60px}.hero{background:linear-gradient(120deg,#10294a,#174d79);color:white;border-radius:20px;padding:30px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-180px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}.eyebrow{font-size:9px;letter-spacing:.17em;font-weight:800;color:#4d79db}.hero .eyebrow{color:#a9d7ec}.hero h1{font:800 clamp(25px,4vw,38px)/1.15 Manrope;margin:12px 0}.hero p{max-width:660px;color:#d0e0f2;font-size:12px;line-height:1.8;margin:0}.notice{background:#fff8e8;border:1px solid #f0dfb9;color:#755b28;border-radius:12px;padding:13px 15px;font-size:10px;line-height:1.65;margin-bottom:16px}.steps{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.step{padding:9px 12px;border:1px solid var(--line);border-radius:30px;background:white;color:var(--muted);font-size:10px;font-weight:700}.step.active{background:#eaf1ff;border-color:#cbdafa;color:#2859bd}.step.done{background:#eaf8f2;color:#167653;border-color:#d2eddf}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 12px 34px #10294a08;margin-bottom:15px}.panel h2{font:750 17px Manrope;margin:0 0 6px;color:var(--navy)}.sub{font-size:11px;line-height:1.65;color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field.wide{grid-column:1/-1}.field label{font-size:10px;font-weight:800;color:#52647d}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5f0;border-radius:9px;padding:11px 12px;background:white;color:var(--ink);font-size:11px}.field textarea{min-height:75px;resize:vertical}.hint{font-size:9px;color:var(--muted);line-height:1.5}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:10px;line-height:1.5;color:#465a74}.check input{margin:1px 0 0;accent-color:var(--blue)}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:#435773;padding:11px 16px;border-radius:10px;font-size:10px;font-weight:800;cursor:pointer}.btn.primary{background:linear-gradient(130deg,#4c7cf0,#2c5ed2);border-color:#3569e8;color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}.recommendations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rec{border:1px solid var(--line);border-radius:13px;padding:16px;background:linear-gradient(180deg,#fff,#f9fbff)}.rec h3{font:750 13px Manrope;margin:8px 0;color:var(--navy)}.rec p{font-size:10px;line-height:1.65;color:var(--muted);margin:0 0 12px}.rec .tag{display:inline-block;background:#edf3ff;color:#315fb9;padding:5px 8px;border-radius:20px;font-size:8px;font-weight:800}.rec.caution{border-color:#f0dfbd;background:#fffcf5}.rec.caution .tag{background:#fff1d5;color:#8a641e}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.summary div{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:12px}.summary small{display:block;color:var(--muted);font-size:9px}.summary b{display:block;margin-top:5px;font-size:11px}.foot{color:#8a97a9;text-align:center;font-size:9px;line-height:1.6;margin-top:22px}
+@media(max-width:620px){.wrap{margin-top:16px}.hero{padding:23px}.panel{padding:16px}.grid,.checks,.recommendations,.summary{grid-template-columns:1fr}.field.wide{grid-column:auto}.top{padding:15px 16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">POSTURE_ANALYSIS<small>JORNADA DO ALUNO · PROTÓTIPO</small></div><a href="index.html">← Página inicial</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">AVALIAÇÃO FÍSICA ORIENTADA</div><h1>Vamos conhecer seu perfil<br>e entender seus objetivos.</h1><p>Responda à anamnese uma única vez. Com base nas suas respostas, a plataforma apresenta possibilidades de avaliação e explica quais informações serão necessárias em cada teste.</p></section>
+<div class="notice"><b>Ambiente demonstrativo:</b> esta versão não possui autenticação nem armazenamento seguro. Use somente informações fictícias. Não informe dados pessoais ou de saúde reais. O direcionamento é educativo e não substitui triagem, liberação ou supervisão de profissional habilitado.</div>
+<div class="steps"><span class="step active" id="s1">1 · Cadastro</span><span class="step" id="s2">2 · Anamnese</span><span class="step" id="s3">3 · Objetivos</span><span class="step" id="s4">4 · Direcionamento</span></div>
+<form id="intake">
+<section class="panel" id="page1"><h2>Primeiro, seu cadastro</h2><p class="sub">Informações básicas para contextualizar os resultados e selecionar referências adequadas quando disponíveis.</p><div class="grid">
+<div class="field wide"><label for="name">Nome fictício ou identificação de teste</label><input id="name" maxlength="80" placeholder="Ex.: Aluno demonstrativo" required></div>
+<div class="field"><label for="age">Idade (anos)</label><input id="age" type="number" min="12" max="100" required></div>
+<div class="field"><label for="sex">Sexo utilizado pela referência do teste</label><select id="sex" required><option value="">Selecione</option><option value="masculino">Masculino</option><option value="feminino">Feminino</option><option value="nao-informado">Prefiro não informar</option></select><span class="hint">Algumas equações e tabelas normativas dependem dessa variável.</span></div>
+<div class="field"><label for="weight">Massa corporal (kg)</label><input id="weight" type="number" min="20" max="350" step=".1" placeholder="Opcional"></div>
+<div class="field"><label for="height">Estatura (cm)</label><input id="height" type="number" min="100" max="230" step=".1" placeholder="Opcional"></div>
+</div><div class="actions"><span></span><button class="btn primary" type="button" onclick="go(2)">Continuar</button></div></section>
+<section class="panel hidden" id="page2"><h2>Anamnese inicial</h2><p class="sub">Perguntas de triagem e histórico. Marque somente o que se aplica. Nesta demonstração, não use informações reais.</p>
+<div class="field"><label>Atualmente pratica atividade física?</label><select id="activity"><option value="">Selecione</option><option value="regular">Sim, regularmente (3 ou mais dias/semana)</option><option value="some">Sim, ocasionalmente</option><option value="none">Não pratico atualmente</option></select></div>
+<div class="field" style="margin-top:14px"><label>Há quanto tempo pratica exercícios regularmente?</label><select id="experience"><option value="">Selecione</option><option value="long">Mais de 6 meses</option><option value="short">Até 6 meses</option><option value="none">Não pratico regularmente</option></select></div>
+<div class="field" style="margin-top:14px"><label>Assinale se existe alguma condição ou situação que mereça atenção antes de realizar testes físicos</label><div class="checks">
+<label class="check"><input type="checkbox" name="risk" value="cardiac">Doença cardiovascular conhecida ou orientação médica para evitar esforço</label>
+<label class="check"><input type="checkbox" name="risk" value="pressure">Pressão arterial não controlada ou condição metabólica relevante</label>
+<label class="check"><input type="checkbox" name="risk" value="symptoms">Dor no peito, tontura, desmaio ou falta de ar incomum ao esforço</label>
+<label class="check"><input type="checkbox" name="risk" value="injury">Lesão atual, dor ou limitação musculoesquelética</label>
+<label class="check"><input type="checkbox" name="risk" value="pregnancy">Gestação ou condição que exija orientação individualizada</label>
+<label class="check"><input type="checkbox" name="risk" value="none">Nenhuma dessas situações se aplica</label>
+</div><span class="hint">Se houver qualquer condição, sintoma ou dúvida, a plataforma não libera automaticamente testes de esforço. É necessária avaliação individual por profissional habilitado e, quando indicado, orientação de saúde.</span></div>
+<div class="field" style="margin-top:14px"><label for="limitations">Outras observações relevantes (opcional)</label><textarea id="limitations" maxlength="500" placeholder="Não insira informações identificáveis ou dados clínicos reais nesta demonstração."></textarea></div>
+<div class="actions"><button class="btn" type="button" onclick="go(1)">Voltar</button><button class="btn primary" type="button" onclick="go(3)">Continuar</button></div></section>
+<section class="panel hidden" id="page3"><h2>O que você deseja conhecer?</h2><p class="sub">Selecione um ou mais objetivos. Eles ajudam a organizar as possibilidades de avaliação, não determinam diagnóstico.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" name="goal" value="cardio">Conhecer meu condicionamento cardiorrespiratório</label>
+<label class="check"><input type="checkbox" name="goal" value="body">Conhecer minha composição corporal</label>
+<label class="check"><input type="checkbox" name="goal" value="posture">Conhecer aspectos da minha postura e movimento</label>
+<label class="check"><input type="checkbox" name="goal" value="fitness">Conhecer meu condicionamento físico geral</label>
+<label class="check"><input type="checkbox" name="goal" value="progress">Acompanhar minha evolução ao longo do tempo</label>
+</div>
+<div class="field" style="margin-top:16px"><label for="focus">Existe algum teste ou avaliação que você já gostaria de realizar?</label><select id="focus"><option value="">Ainda não sei / quero uma sugestão</option><option value="cooper">Teste de Cooper (12 minutos)</option><option value="rockport">Teste de Rockport (1 milha)</option><option value="composition">Composição corporal</option><option value="postural">Avaliação postural</option></select></div>
+<div class="actions"><button class="btn" type="button" onclick="go(2)">Voltar</button><button class="btn primary" type="button" onclick="recommend()">Ver direcionamento</button></div></section>
+</form>
+<section class="panel hidden" id="page4"><div class="eyebrow">SEU PERFIL DE AVALIAÇÃO</div><h2>Possibilidades para sua próxima etapa</h2><p class="sub">As sugestões abaixo são organizadas a partir dos objetivos e das respostas informadas. A indicação final depende dos critérios de cada protocolo e da avaliação profissional.</p><div class="summary" id="summary"></div><div id="safety" class="notice hidden"></div><div class="recommendations" id="recommendations"></div><div class="actions"><button class="btn" onclick="go(3)">Revisar respostas</button><button class="btn primary" onclick="window.print()">Imprimir resumo</button></div></section>
+<p class="foot">POSTURE_ANALYSIS · PROTÓTIPO DE JORNADA DO ALUNO<br>As recomendações não são diagnóstico, prescrição ou autorização para exercício. A beta não deve receber dados reais.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function go(n){for(let i=1;i<=4;i++)$('page'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=4;i++){$('s'+i).classList.toggle('active',i===n);$('s'+i).classList.toggle('done',i<n)}window.scrollTo({top:0,behavior:'smooth'})}
+function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
+function recommend(){
+ const f=$('intake');if(!$('name').value.trim()||!$('age').value||!$('sex').value||!$('activity').value){alert('Preencha nome de demonstração, idade, sexo de referência e nível de atividade.');go(1);return}
+ const goals=checked('goal'),risks=checked('risk').filter(x=>x!=='none'),activity=$('activity').value,experience=$('experience').value,focus=$('focus').value;
+ const blocked=risks.length>0;const recs=[];
+ const add=(title,tag,desc,extra='')=>recs.push({title,tag,desc,extra});
+ if(goals.includes('cardio')||goals.includes('fitness')||focus==='cooper'||focus==='rockport'){
+  if(!blocked&&activity==='regular'&&experience==='long')add('Teste de Cooper · 12 minutos','Possibilidade a discutir','Pode ser considerado para avaliação indireta da aptidão cardiorrespiratória em pessoas familiarizadas com corrida. Exige protocolo padronizado, condições adequadas e supervisão profissional.');
+  else add('Avaliação cardiorrespiratória','Requer análise profissional','O objetivo foi identificado, mas o teste de esforço não deve ser recomendado automaticamente. Um profissional deve revisar histórico, sintomas, experiência e critérios do protocolo antes de escolher Cooper, Rockport ou outra opção.');
+ }
+ if(goals.includes('body')||focus==='composition')add('Composição corporal','Módulo de avaliação','Você poderá registrar resultados obtidos por um profissional ou equipamento, identificando método, protocolo, data e unidade. A interpretação depende do método e da população de referência.');
+ if(goals.includes('posture')||focus==='postural')add('Avaliação postural','Com supervisão profissional','A avaliação deve ser conduzida por profissional habilitado, com protocolo e condições de registro definidos. Fotografias e observações não constituem diagnóstico por si só.');
+ if(goals.includes('progress'))add('Acompanhamento longitudinal','Planejamento de reavaliação','Para comparar resultados, mantenha método, equipamento, protocolo e condições tão consistentes quanto possível.');
+ if(goals.length===0&&focus==='')add('Conversa inicial com profissional','Comece pelo objetivo','Selecione seus objetivos ou converse com um profissional para escolher avaliações pertinentes ao seu contexto.');
+ if(blocked) $('safety').classList.remove('hidden'); else $('safety').classList.add('hidden');
+ $('safety').textContent='Atenção: você marcou uma condição ou sintoma que requer cuidado. Este protótipo não indica teste físico nem oferece liberação. Procure avaliação individual de profissional habilitado e orientação de saúde quando apropriado.';
+ $('summary').innerHTML='<div><small>Perfil</small><b>'+escapeHtml($('name').value)+' · '+$('age').value+' anos</b></div><div><small>Atividade atual</small><b>'+({'regular':'Regular','some':'Ocasional','none':'Sem prática atual'}[activity])+'</b></div><div><small>Objetivos selecionados</small><b>'+goals.length+'</b></div><div><small>Triagem</small><b>'+(blocked?'Revisão profissional necessária':'Sem sinalização marcada')+'</b></div>';
+ $('recommendations').innerHTML=recs.map(r=>'<article class="rec '+(blocked?'caution':'')+'"><span class="tag">'+r.tag+'</span><h3>'+r.title+'</h3><p>'+r.desc+'</p></article>').join('');
+ go(4);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('intake').addEventListener('submit',e=>e.preventDefault());
+</script>
+</body></html>
