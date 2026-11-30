@@ -26,3 +26,8 @@ Esta publicação é um protótipo demonstrativo. Os dados ficam no armazenament
 ## Testes automatizados
 
 O workflow **Platform regression tests** executa os testes das equações de composição e a verificação sintática/estrutural do JavaScript do aplicativo integrado. Um teste automatizado aprovado não substitui validação científica externa, teste de usabilidade ou avaliação de segurança.
+
+
+## Jornada do aluno — desenvolvimento
+
+Foi criada em branch separada uma jornada demonstrativa de cadastro, anamnese contextual e direcionamento por objetivos. Ela não persiste respostas, não faz triagem clínica validada, não calcula aptidão e não libera testes de esforço. Ver [matriz de anamnese e direcionamento](student-intake-routing-matrix.md). A funcionalidade aguarda revisão e não integra a versão principal publicada.
