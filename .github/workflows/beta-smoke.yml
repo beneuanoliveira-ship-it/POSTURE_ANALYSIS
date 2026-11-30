@@ -81,3 +81,10 @@ jobs:
           grep -q "function saveResult" aluno.html
           grep -q "reportOutput" aluno.html
           grep -q "student-entered" aluno.html
+          grep -q "function validateProfile()" aluno.html
+          grep -q "function validateAnamnesis()" aluno.html
+          grep -q "function validateGoals()" aluno.html
+          grep -q "Avaliação da aptidão física geral" aluno.html
+          grep -q "isso não representa liberação para testes" aluno.html
+          grep -q "function renderStudentProfile(s)" app.html
+          grep -q "Anamnese inicial do aluno" app.html
