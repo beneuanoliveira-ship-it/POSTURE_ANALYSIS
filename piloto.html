@@ -42,10 +42,29 @@ input[type=file]{font:10px 'DM Sans',sans-serif}
 .note,.status{border-radius:12px;padding:14px 16px;line-height:1.8}
 @media(max-width:760px){.panel{padding:16px}.wrap{padding-left:14px;padding-right:14px}}
 </style>
+
+<style id="unified-design-v2">
+:root{--navy:#0a1b33;--blue:#3569e8;--bg:#f5f7fb;--ink:#14243d;--muted:#75849a;--line:#e5ebf4;--shadow:0 14px 38px rgba(18,39,70,.055)}
+body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 85% 0%,#eaf0ff 0,transparent 35%),#f5f7fb;color:var(--ink);letter-spacing:-.015em}
+header{background:linear-gradient(115deg,#07172d 0%,#102a4d 62%,#1b4b8b 100%);padding:34px 22px 40px}
+header:after{opacity:.75}.wrap{max-width:1320px}
+header .topline{align-items:center}h1{font:800 clamp(27px,3vw,36px) Manrope,sans-serif;letter-spacing:-.055em}
+.subtitle{font:700 9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#b6c9e5}
+main{padding:32px 0 64px}.panel{border:1px solid #e7edf5;border-radius:18px;padding:24px;box-shadow:0 12px 34px rgba(21,44,77,.045);margin-bottom:18px}
+h2{font:750 17px Manrope,sans-serif;letter-spacing:-.03em;color:#10233e}h3{font:750 13px Manrope,sans-serif}
+.views{gap:17px}.view{border:1px solid #e7edf5;border-radius:15px;padding:17px;background:linear-gradient(180deg,#fff,#fbfcff)}
+.pill{font-size:9px;letter-spacing:.12em;border-radius:30px;padding:8px 12px}
+input[type=file]{border:1px dashed #bdcce0;background:#f8faff;border-radius:12px;padding:12px}
+button{border-radius:11px;background:linear-gradient(120deg,#3d77f1,#285bd0);box-shadow:0 7px 18px #3569e82b;padding:12px 17px}
+.stage{border-radius:14px;min-height:170px}
+.metric{border:1px solid #e6edf7;border-radius:14px;padding:16px;background:linear-gradient(180deg,#fff,#f9fbff)}
+table{border-radius:12px;overflow:hidden}th{font-size:9px;letter-spacing:.12em}td{font-size:11px}
+@media(max-width:760px){header{padding:27px 15px 30px}.wrap{padding-left:15px;padding-right:15px}.panel{padding:16px}.views{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<a href="plataforma.html" aria-label="Voltar à plataforma central" style="position:fixed;right:16px;top:14px;z-index:50;background:#ffffff;color:#18385f;border:1px solid #dce6f3;border-radius:10px;padding:10px 13px;font:700 11px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 5px 18px #071a3b22">← Plataforma central</a>
-<header><div class="wrap"><div class="topline"><div><h1>POSTURE_ANALYSIS</h1><div class="subtitle">PLATAFORMA DE ANÁLISE POSTURAL · LABORATÓRIO DE VISÃO COMPUTACIONAL</div></div><span class="pill">● &nbsp; AMBIENTE EXPERIMENTAL</span></div></div></header>
+<a href="app.html" aria-label="Voltar à plataforma" style="position:fixed;right:16px;top:14px;z-index:50;background:#ffffff;color:#18385f;border:1px solid #dce6f3;border-radius:10px;padding:10px 13px;font:700 11px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 5px 18px #071a3b22">← Plataforma</a>
+<header><div class="wrap"><div class="topline"><div><h1>POSTURE_ANALYSIS</h1><div class="subtitle">MÓDULO DE AVALIAÇÃO POSTURAL · BETA 0.1</div></div><span class="pill">● &nbsp; AMBIENTE EXPERIMENTAL</span></div></div></header>
 <main class="wrap">
 <section class="panel">
 <div class="topline"><h2>1. Envie as quatro vistas</h2><span class="muted" id="modelBadge">Preparando IA…</span></div>

@@ -66,12 +66,30 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
 @media(max-width:720px){.app{display:block}.sidebar{padding:14px}.topbar{padding:0 17px}.content{padding:25px 17px 42px}}
 @media(max-width:560px){.content{padding:20px 13px 36px}.pagehead h1{font-size:26px}.metric{padding:14px}.metric-value{font-size:24px}.panel{padding:16px}}
 </style>
+
+<style id="unified-design-v2">
+:root{--navy:#0a1b33;--blue:#3569e8;--bg:#f5f7fb;--ink:#14243d;--muted:#75849a;--line:#e5ebf4;--shadow:0 14px 38px rgba(18,39,70,.055)}
+body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 85% 0%,#eaf0ff 0,transparent 35%),#f5f7fb;color:var(--ink);letter-spacing:-.015em}
+.sidebar{background:linear-gradient(165deg,#07172d 0%,#0d2748 58%,#153a67 100%);padding:25px 16px}
+.brandmark{border-radius:14px;background:linear-gradient(145deg,#7da5ff,#2d60d8);box-shadow:0 8px 22px #020d2050}
+.navbtn{border-radius:11px;padding:12px 13px;font-size:11px;transition:background .18s,transform .18s}.navbtn:hover{transform:translateX(2px)}
+.navbtn.active{background:linear-gradient(110deg,#356de9,#2856bd);box-shadow:0 8px 22px #020e2b55}
+.topbar{height:74px;background:#ffffffdf;backdrop-filter:blur(16px);padding:0 clamp(18px,3vw,42px)}
+.content{max-width:1480px;padding:36px clamp(18px,3vw,42px) 60px}
+.pagehead h1{font:800 clamp(28px,3vw,36px) Manrope,sans-serif;letter-spacing:-.055em;color:#0c203b}
+.pagehead p{font-size:12px;line-height:1.7}
+.panel,.metric,.quickcard,.resultbox{border-radius:17px;border-color:#e7edf5;box-shadow:0 12px 34px rgba(21,44,77,.045)}
+.panel{padding:22px}.metric{padding:18px;background:linear-gradient(180deg,#fff,#fbfcff)}
+button,.btn{border-radius:11px}
+@media(max-width:900px){.sidebar{height:auto;position:relative;padding:14px}.content{padding:24px 18px 42px}}
+@media(max-width:560px){.content{padding:20px 13px 36px}.panel{padding:16px}}
+</style>
 </head>
 <body>
-<a href="plataforma.html" aria-label="Voltar à plataforma central" style="position:fixed;right:16px;top:14px;z-index:50;background:#ffffff;color:#18385f;border:1px solid #dce6f3;border-radius:10px;padding:10px 13px;font:700 11px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 5px 18px #071a3b22">← Plataforma central</a>
+<a href="app.html" aria-label="Voltar à plataforma" style="position:fixed;right:16px;top:14px;z-index:50;background:#ffffff;color:#18385f;border:1px solid #dce6f3;border-radius:10px;padding:10px 13px;font:700 11px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 5px 18px #071a3b22">← Plataforma</a>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brandmark">V₂</div><div><b>POSTURE_ANALYSIS</b><small>MÓDULO CARDIORRESPIRATÓRIO</small></div></div>
+ <div class="brand"><div class="brandmark">V₂</div><div><b>POSTURE_ANALYSIS</b><small>MÓDULO CARDIORRESPIRATÓRIO · BETA</small></div></div>
  <nav>
   <div class="navgroup"><div class="navlabel">Visão geral</div>
    <button class="navbtn active" data-page="dashboard"><span class="navicon">▦</span>Dashboard</button>
