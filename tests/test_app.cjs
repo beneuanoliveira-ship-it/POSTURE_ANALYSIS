@@ -20,3 +20,12 @@ test('recursos de relatório e evolução comparável estão presentes', () => {
   }
   assert.ok(html.includes('Registros de métodos diferentes não serão misturados.'));
 });
+
+
+test('editor de avaliações usa campos legíveis e preserva versões anteriores', () => {
+  const html = fs.readFileSync('app.html', 'utf8');
+  for (const feature of ['assessmentFieldLabel', 'assessment-data-fields', 'Dobras cutâneas (mm; separadas por vírgula)', 'VO₂ relativo', 'qualityWarnings', 'Consultar versão anterior', 'previousRecord:before']) {
+    assert.ok(html.includes(feature), 'Recurso ausente no editor: ' + feature);
+  }
+  assert.ok(!html.includes('Dados técnicos (JSON)'), 'O editor não deve exigir edição manual de JSON');
+});
