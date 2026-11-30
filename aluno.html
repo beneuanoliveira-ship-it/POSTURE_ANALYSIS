@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 <div class="actions"><button class="btn" type="button" onclick="go(2)">Voltar</button><button class="btn primary" type="button" onclick="validateGoals()">Ver direcionamento</button></div></section>
 </form>
 <section class="panel hidden" id="page4"><div class="eyebrow">SEU PERFIL DE AVALIAÇÃO</div><h2>Possibilidades para sua próxima etapa</h2><p class="sub">As sugestões abaixo são organizadas a partir dos objetivos e das respostas informadas. A indicação final depende dos critérios de cada protocolo e da avaliação profissional.</p><div class="summary" id="summary"></div><div id="safety" class="notice hidden"></div><div class="recommendations" id="recommendations"></div><div class="actions"><button class="btn" onclick="go(3)">Revisar respostas</button><button class="btn primary" onclick="go(5)">Inserir meus resultados</button></div></section>
-<section class="panel hidden" id="page5"><div class="eyebrow">REGISTRO DE RESULTADOS</div><h2>Informe os resultados que recebeu</h2><p class="sub">Transcreva os valores do relatório ou do profissional. Não fazemos diagnóstico nem inventamos classificações. Nesta demonstração, os registros ficam no armazenamento local do navegador.</p><div class="field"><label for="resultType">Tipo de avaliação</label><select id="resultType" onchange="renderResultFields()"><option value="">Selecione</option><option value="cooper">Cooper · 12 minutos</option><option value="composition">Composição corporal</option><option value="postural">Observação postural</option><option value="other-cardio">Outro resultado cardiorrespiratório</option></select></div><div id="resultFields" class="grid" style="margin-top:16px"></div><div class="actions"><button class="btn" type="button" onclick="go(4)">Voltar</button><button class="btn primary" type="button" onclick="saveResult()">Gerar meu relatório</button></div></section><section class="panel hidden" id="page6"><div class="eyebrow">RELATÓRIO INDIVIDUAL</div><h2>Seus resultados registrados</h2><p class="sub">Resumo educativo dos dados informados. Confira se os valores e unidades correspondem ao documento original.</p><div id="reportOutput"></div><div class="actions"><button class="btn" onclick="go(5)">Editar resultado</button><button class="btn primary" onclick="window.print()">Imprimir / salvar PDF</button></div></section><p class="foot">POSTURE_ANALYSIS · PROTÓTIPO DE JORNADA DO ALUNO<br>As recomendações não são diagnóstico, prescrição ou autorização para exercício. A beta não deve receber dados reais.</p>
+<section class="panel hidden" id="page5"><div class="eyebrow">REGISTRO DE RESULTADOS</div><h2>Informe os resultados que recebeu</h2><p class="sub">Transcreva os valores do relatório ou do profissional. Não fazemos diagnóstico nem inventamos classificações. Nesta demonstração, os registros ficam no armazenamento local do navegador.</p><div class="field"><label for="resultType">Tipo de avaliação</label><select id="resultType" onchange="renderResultFields()"><option value="">Selecione</option><option value="cooper">Cooper · 12 minutos</option><option value="composition">Composição corporal</option><option value="postural">Observação postural</option><option value="other-cardio">Outro resultado cardiorrespiratório</option></select></div><div id="resultFields" class="grid" style="margin-top:16px"></div><div class="actions"><button class="btn" type="button" onclick="go(4)">Voltar</button><button class="btn" type="button" onclick="finishIntake()">Concluir cadastro sem resultados</button><button class="btn primary" type="button" onclick="saveResult()">Registrar resultado e gerar relatório</button></div></section><section class="panel hidden" id="page6"><div class="eyebrow">RELATÓRIO INDIVIDUAL</div><h2>Seus resultados registrados</h2><p class="sub">Resumo educativo dos dados informados. Confira se os valores e unidades correspondem ao documento original.</p><div id="reportOutput"></div><div class="actions"><button class="btn" onclick="go(5)">Editar resultado</button><button class="btn primary" onclick="window.print()">Imprimir / salvar PDF</button></div></section><p class="foot">POSTURE_ANALYSIS · PROTÓTIPO DE JORNADA DO ALUNO<br>As recomendações não são diagnóstico, prescrição ou autorização para exercício. A beta não deve receber dados reais.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -122,6 +122,27 @@ function renderResultFields(){
  el.innerHTML=h||'<p class="hint">Selecione uma avaliação para exibir os campos.</p>';
  const d=$('rDate');if(d)d.value=new Date().toISOString().slice(0,10);
 }
+let intakeStudentId=null;
+function persistStudentRecord(profile,assessment=null){
+ const key='posture_analysis_mvp_v1',raw=localStorage.getItem(key),db=raw?JSON.parse(raw):{students:[],assessments:[]};
+ if(!db||!Array.isArray(db.students)||!Array.isArray(db.assessments))throw new Error('Formato local incompatível');
+ if(!intakeStudentId){intakeStudentId='student-'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2));db.students.push({id:intakeStudentId,name:$('name').value.trim(),dob:'',notes:'Cadastro demonstrativo iniciado pelo próprio aluno; identidade não verificada',createdAt:new Date().toISOString(),profile})}
+ else{const student=db.students.find(x=>x.id===intakeStudentId);if(!student)throw new Error('Cadastro desta sessão não encontrado');student.profile=profile}
+ if(assessment)db.assessments.push({...assessment,id:'assessment-'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2)),studentId:intakeStudentId});
+ localStorage.setItem(key,JSON.stringify(db));
+ return intakeStudentId;
+}
+function intakeProfile(){
+ const val=id=>$(id)?.value?.trim()||'';
+ return {age:Number(val('age')),sex:val('sex'),weightKg:val('weight'),heightCm:val('height'),focus:val('focus'),anamnesis:{activity:val('activity'),experience:val('experience'),frequency:val('frequency'),duration:val('duration'),exerciseType:val('exerciseType'),sleep:val('sleep'),routine:val('routine'),limitations:val('limitations'),goals:checked('goal'),screening:checked('risk')}};
+}
+function finishIntake(){
+ try{
+  const profile=intakeProfile(),id=persistStudentRecord(profile);
+  $('reportOutput').innerHTML='<div class="notice"><b>Cadastro demonstrativo registrado.</b><p>Seu perfil e suas respostas de anamnese foram salvos neste navegador para revisão do profissional. Nenhum resultado de avaliação foi criado. A identidade não foi verificada e os dados não são enviados pela internet nem sincronizados com outros dispositivos.</p><p>Identificador local: '+escapeHtml(id)+'</p></div>';
+  go(6);
+ }catch(e){alert('Não foi possível concluir o cadastro neste navegador. Verifique o armazenamento local e tente novamente.')}
+}
 function saveResult(){
  const t=$('resultType').value;if(!t){alert('Selecione o tipo de avaliação.');return}
  const val=id=>$(id)?.value?.trim()||'';
@@ -130,15 +151,11 @@ function saveResult(){
  if(t==='composition'){if(!val('rWeight')&&!val('rFat')&&!val('rMuscle')){alert('Informe pelo menos um resultado.');return}title='Composição corporal';data={weightKg:val('rWeight'),bodyFatPercent:val('rFat'),muscleMass:val('rMuscle'),muscleMassUnit:val('rUnit'),method:val('rMethod'),notes:val('rNotes')};summary='Método: '+(val('rMethod')||'não informado')+' · valores transcritos pelo aluno'}
  if(t==='postural'){if(!val('rObservations')){alert('Informe as observações recebidas.');return}title='Observação postural informada';data={protocol:val('rProtocol'),observations:val('rObservations')};summary='Observações transcritas, sem interpretação diagnóstica'}
  if(t==='other-cardio'){if(!val('rValue')||!val('rProtocol')){alert('Informe o resultado e o nome do teste.');return}title=val('rProtocol');data={value:val('rValue'),unit:val('rUnit'),protocol:val('rProtocol'),notes:val('rNotes')};summary='Resultado informado: '+val('rValue')+' '+val('rUnit')}
- const profile={age:Number(val('age')),sex:val('sex'),weightKg:val('weight'),heightCm:val('height'),focus:val('focus'),anamnesis:{activity:val('activity'),experience:val('experience'),frequency:val('frequency'),duration:val('duration'),exerciseType:val('exerciseType'),sleep:val('sleep'),routine:val('routine'),limitations:val('limitations'),goals:checked('goal'),screening:checked('risk')}};
+ const profile=intakeProfile();
  try{
-  const key='posture_analysis_mvp_v1',raw=localStorage.getItem(key),db=raw?JSON.parse(raw):{students:[],assessments:[]};
-  if(!db||!Array.isArray(db.students)||!Array.isArray(db.assessments))throw new Error('Formato local incompatível');
-  const name=$('name').value.trim(),existing=db.students.find(s=>s.name===name),studentId=existing?.id||'student-'+Date.now();
-  if(existing)existing.profile=profile;else db.students.push({id:studentId,name,dob:'',notes:'Perfil demonstrativo criado na jornada do aluno',createdAt:new Date().toISOString(),profile});
   const date=val('rDate')||new Date().toISOString().slice(0,10);
-  db.assessments.push({id:'assessment-'+Date.now(),studentId,modality,title,date,origin:'Resultado informado pelo aluno · não verificado',summary,data:{...data,source:'student-entered',interpretationStatus:'descriptive-only'}});
-  localStorage.setItem(key,JSON.stringify(db));
+  const assessment={modality,title,date,origin:'Resultado informado pelo aluno · não verificado',summary,data:{...data,source:'student-entered',interpretationStatus:'descriptive-only'}};
+  const studentId=persistStudentRecord(profile,assessment);
   const labels={protocol:'Protocolo / teste',distanceMeters:'Distância (m)',averageSpeedKmh:'Velocidade média (km/h)',averagePaceMinPerKm:'Ritmo médio (min/km)',weightKg:'Massa corporal (kg)',bodyFatPercent:'Gordura corporal (%)',muscleMass:'Massa muscular',muscleMassUnit:'Unidade da massa muscular',method:'Método / equipamento',observations:'Observações recebidas',value:'Resultado',unit:'Unidade',notes:'Observações'};const rows=[['Aluno',name],['Idade',profile.age+' anos'],['Avaliação',title],['Data',date],...Object.entries(data).filter(([k,v])=>v!==''&&v!==undefined&&k!=='source'&&k!=='interpretationStatus').map(([k,v])=>[labels[k]||k,v])];
   $('reportOutput').innerHTML='<div class="summary">'+rows.map(([k,v])=>'<div><small>'+escapeHtml(k)+'</small><b>'+escapeHtml(v)+'</b></div>').join('')+'</div><div class="notice">Este relatório reproduz informações digitadas por você. A plataforma não verificou o documento original, o método ou a execução do teste. Não há diagnóstico, classificação normativa ou recomendação de tratamento. Para interpretação individual, converse com o profissional responsável.</div>';
   go(6);
