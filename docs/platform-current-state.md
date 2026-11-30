@@ -57,3 +57,5 @@ Limitações importantes: esse histórico é funcional, mas não é uma trilha d
 O histórico também permite restaurar uma versão anterior. A restauração exige identificação nominal do profissional e confirmação explícita; o estado que estava ativo é arquivado antes de substituir os campos editáveis. A identificação nominal continua sem verificação de identidade e o histórico permanece modificável no armazenamento local.
 
 A revisão profissional da anamnese exige o nome do responsável em qualquer mudança de situação e mantém as revisões anteriores com data, situação, responsável, protocolos considerados e observações. O histórico é uma trilha documental local e editável, não uma auditoria inviolável nem verificação de identidade.
+
+A edição administrativa do aluno preserva os campos de perfil, anamnese e revisão profissional já vinculados ao cadastro. A atualização altera apenas os dados administrativos editáveis e evita apagar respostas recebidas na jornada do aluno.
