@@ -45,6 +45,7 @@ def test_rls_limits_assessments_and_results_to_active_organization_membership(en
     with Session(engine) as setup:
         setup.add_all([user_a, user_b, org_a, org_b, student_a, student_b])
         setup.flush()
+        user_a_id = user_a.id
         member_a = OrganizationMembership(
             organization_id=org_a.id, user_id=user_a.id,
             role=MembershipRole.PROFESSIONAL, status=RecordStatus.ACTIVE,
@@ -94,7 +95,7 @@ def test_rls_limits_assessments_and_results_to_active_organization_membership(en
             connection.execute(text("SET LOCAL ROLE posture_rls_test"))
             connection.execute(
                 text("SELECT set_config('app.user_id', :uid, true)"),
-                {"uid": str(user_a.id)},
+                {"uid": str(user_a_id)},
             )
             visible_assessments = connection.execute(
                 text("SELECT id FROM assessments ORDER BY id")
