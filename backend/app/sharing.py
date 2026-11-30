@@ -7,11 +7,14 @@ from sqlalchemy.orm import Session
 from app.models import (
     Assessment,
     AssessmentStatus,
+    AuditEvent,
+    MembershipRole,
     OrganizationMembership,
     RecordStatus,
     SharingScope,
     SharingStatus,
     StudentDataSharingAuthorization,
+    StudentOrganizationLink,
 )
 
 
@@ -35,8 +38,8 @@ def require_shared_assessment_access(
 ) -> Assessment:
     """Fail-closed read authorization for an assessment shared by another organization.
 
-    The caller must obtain actor_user_id from a verified authentication context.
-    Never pass an untrusted user or organization identifier from request JSON.
+    actor_user_id must come from a verified authentication context, never request JSON.
+    The caller owns the transaction and must commit the audit event with the read.
     """
     instant = _utc(now or datetime.now(timezone.utc))
 
@@ -48,14 +51,14 @@ def require_shared_assessment_access(
             OrganizationMembership.revoked_at.is_(None),
         )
     )
-    if membership is None or membership.role not in {
-        # Only operational roles that may consult student records.
-        membership.role.OWNER if membership else None,
-        membership.role.ADMIN if membership else None,
-        membership.role.PROFESSIONAL if membership else None,
-        membership.role.ASSISTANT if membership else None,
-        membership.role.READ_ONLY if membership else None,
-    }:
+    permitted_roles = {
+        MembershipRole.OWNER,
+        MembershipRole.ADMIN,
+        MembershipRole.PROFESSIONAL,
+        MembershipRole.ASSISTANT,
+        MembershipRole.READ_ONLY,
+    }
+    if membership is None or membership.role not in permitted_roles:
         raise SharedAccessDenied("No active membership in recipient organization")
 
     assessment = session.scalar(
@@ -67,6 +70,20 @@ def require_shared_assessment_access(
     )
     if assessment is None:
         raise SharedAccessDenied("Assessment not found or not shareable")
+
+    links = session.scalars(
+        select(StudentOrganizationLink).where(
+            StudentOrganizationLink.student_id == assessment.student_id,
+            StudentOrganizationLink.organization_id.in_(
+                [assessment.organization_id, recipient_organization_id]
+            ),
+            StudentOrganizationLink.status == RecordStatus.ACTIVE,
+            StudentOrganizationLink.revoked_at.is_(None),
+        )
+    ).all()
+    active_orgs = {link.organization_id for link in links}
+    if assessment.organization_id not in active_orgs or recipient_organization_id not in active_orgs:
+        raise SharedAccessDenied("Student organization link is not active")
 
     grants = session.scalars(
         select(StudentDataSharingAuthorization).where(
@@ -86,6 +103,22 @@ def require_shared_assessment_access(
             continue
         if require_detailed and grant.scope != SharingScope.READ_DETAILED:
             continue
+
+        session.add(
+            AuditEvent(
+                organization_id=recipient_organization_id,
+                actor_user_id=actor_user_id,
+                action="SHARED_ASSESSMENT_READ",
+                resource_type="ASSESSMENT",
+                resource_id=assessment.id,
+                metadata_minimal={
+                    "source_organization_id": str(assessment.organization_id),
+                    "data_category": requested_category,
+                    "scope": grant.scope.value,
+                    "authorization_id": str(grant.id),
+                },
+            )
+        )
         return assessment
 
     raise SharedAccessDenied("No active authorization for requested category and scope")
