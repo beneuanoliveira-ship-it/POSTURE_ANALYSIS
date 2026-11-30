@@ -31,7 +31,7 @@ const sandbox = {
   alert() {}
 };
 vm.createContext(sandbox);
-const executable = script + '\n globalThis.__calcSkinfold = calcSkinfold; globalThis.__biaInterpret = biaInterpret;';
+const executable = script + '\n globalThis.__calcSkinfold = calcSkinfold; globalThis.__biaInterpret = biaInterpret; globalThis.__renderProgress = renderProgress;';
 new vm.Script(executable, { filename: 'composicao-inline.js' }).runInContext(sandbox);
 const calc = sandbox.__calcSkinfold;
 
@@ -133,4 +133,17 @@ test('bioimpedância confere a soma dos compartimentos com a massa corporal', ()
     fatMass: '20', lean: '58', tbw: ''
   });
   assert.ok(result.parts.some(part => part.includes('diferença para a massa corporal informada: 2.0 kg')));
+});
+
+
+test('histórico mostra tendências por método/equipamento sem misturar modalidades', () => {
+  const host = document.getElementById('progress');
+  sandbox.__renderProgress([
+    { date: '2026-01-01T10:00', data: { method: 'jp3', formula: 'Jackson & Pollock 3', bodyFatPercent: 18.2 } },
+    { date: '2026-02-01T10:00', data: { method: 'jp3', formula: 'Jackson & Pollock 3', bodyFatPercent: 17.4 } },
+    { date: '2026-01-15T10:00', data: { device: 'BIA A', model: 'X', fat: '19.1' } }
+  ]);
+  assert.match(host.innerHTML, /Jackson &amp; Pollock 3/);
+  assert.match(host.innerHTML, /BIA · BIA A X/);
+  assert.match(host.innerHTML, /-0.8 pontos percentuais/);
 });
