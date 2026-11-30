@@ -48,8 +48,8 @@ def upgrade():
         AND s.data_categories::jsonb ? v_assessment.modality::text
         ORDER BY s.granted_at DESC LIMIT 1;
       IF NOT FOUND THEN RAISE EXCEPTION 'Shared history access denied' USING ERRCODE='42501'; END IF;
-      INSERT INTO public.audit_events(organization_id,actor_user_id,action,resource_type,resource_id,metadata_minimal)
-      VALUES(p_recipient_organization_id,v_actor,'SHARED_ASSESSMENT_READ','ASSESSMENT',v_assessment.id,
+      INSERT INTO public.audit_events(id,organization_id,actor_user_id,action,resource_type,resource_id,metadata_minimal)
+      VALUES(pg_catalog.gen_random_uuid(),p_recipient_organization_id,v_actor,'SHARED_ASSESSMENT_READ','ASSESSMENT',v_assessment.id,
         pg_catalog.json_build_object('source_organization_id',v_assessment.organization_id,
           'modality',v_assessment.modality::text,'scope',v_grant.scope::text,'authorization_id',v_grant.id));
       RETURN QUERY SELECT v_assessment.id,v_assessment.organization_id,v_assessment.modality::text,
