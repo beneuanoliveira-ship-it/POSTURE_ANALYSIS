@@ -8,9 +8,9 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 
 from app.models import (
-    Assessment, AssessmentModality, AssessmentStatus, MembershipRole,
-    Organization, OrganizationMembership, RecordStatus, Student,
-    StudentOrganizationLink, User, AssessmentResult, ResultOrigin,
+    Assessment, AssessmentModality, AssessmentResult, AssessmentStatus,
+    MembershipRole, Organization, OrganizationMembership, RecordStatus,
+    ResultOrigin, Student, StudentOrganizationLink, User,
 )
 
 DATABASE_URL = os.getenv("POSTGRES_TEST_URL")
@@ -29,7 +29,10 @@ def engine():
             END $$
         """))
         connection.execute(text("GRANT USAGE ON SCHEMA public TO posture_rls_test"))
-        connection.execute(text("GRANT SELECT ON assessments, assessment_results TO posture_rls_test"))
+        connection.execute(text(
+            "GRANT SELECT ON assessments, assessment_results, organization_memberships "
+            "TO posture_rls_test"
+        ))
     yield value
     value.dispose()
 
@@ -43,13 +46,19 @@ def test_rls_limits_assessments_and_results_to_active_organization_membership(en
         setup.add_all([user_a, user_b, org_a, org_b, student_a, student_b])
         setup.flush()
         member_a = OrganizationMembership(
-            organization_id=org_a.id, user_id=user_a.id, role=MembershipRole.PROFESSIONAL
+            organization_id=org_a.id, user_id=user_a.id,
+            role=MembershipRole.PROFESSIONAL, status=RecordStatus.ACTIVE,
         )
         member_b = OrganizationMembership(
-            organization_id=org_b.id, user_id=user_b.id, role=MembershipRole.PROFESSIONAL
+            organization_id=org_b.id, user_id=user_b.id,
+            role=MembershipRole.PROFESSIONAL, status=RecordStatus.ACTIVE,
         )
-        link_a = StudentOrganizationLink(student_id=student_a.id, organization_id=org_a.id)
-        link_b = StudentOrganizationLink(student_id=student_b.id, organization_id=org_b.id)
+        link_a = StudentOrganizationLink(
+            student_id=student_a.id, organization_id=org_a.id, status=RecordStatus.ACTIVE
+        )
+        link_b = StudentOrganizationLink(
+            student_id=student_b.id, organization_id=org_b.id, status=RecordStatus.ACTIVE
+        )
         setup.add_all([member_a, member_b, link_a, link_b])
         setup.flush()
         assessment_a = Assessment(
@@ -78,5 +87,20 @@ def test_rls_limits_assessments_and_results_to_active_organization_membership(en
         )
         setup.add_all([result_a, result_b])
         setup.commit()
+        assessment_a_id, result_a_id = assessment_a.id, result_a.id
 
-undefined
+    with engine.connect() as connection:
+        with connection.begin():
+            connection.execute(text("SET LOCAL ROLE posture_rls_test"))
+            connection.execute(
+                text("SELECT set_config('app.user_id', :uid, true)"),
+                {"uid": str(user_a.id)},
+            )
+            visible_assessments = connection.execute(
+                text("SELECT id FROM assessments ORDER BY id")
+            ).scalars().all()
+            visible_results = connection.execute(
+                text("SELECT id FROM assessment_results ORDER BY id")
+            ).scalars().all()
+            assert visible_assessments == [assessment_a_id]
+            assert visible_results == [result_a_id]
