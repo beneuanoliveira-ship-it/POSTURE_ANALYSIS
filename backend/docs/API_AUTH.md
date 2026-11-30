@@ -19,7 +19,7 @@ The shared-history SQL function revokes execution from `PUBLIC`. Its `SECURITY D
 
 ```sql
 CREATE ROLE posture_share_reader NOLOGIN BYPASSRLS;
-GRANT USAGE ON SCHEMA public TO posture_share_reader;
+GRANT USAGE, CREATE ON SCHEMA public TO posture_share_reader;
 GRANT SELECT ON TABLE public.assessments, public.assessment_results,
   public.organization_memberships, public.student_organization_links,
   public.student_data_sharing_authorizations TO posture_share_reader;
