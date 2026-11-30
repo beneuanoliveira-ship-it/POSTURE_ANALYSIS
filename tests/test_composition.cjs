@@ -132,5 +132,5 @@ test('bioimpedância confere a soma dos compartimentos com a massa corporal', ()
     phase: '', r: '', xc: '', fat: '', weight: '80',
     fatMass: '20', lean: '58', tbw: ''
   });
-  assert.ok(result.parts.some(part => part.includes('2.0 kg; diferença')));
+  assert.ok(result.parts.some(part => part.includes('diferença para a massa corporal informada: 2.0 kg')));
 });
