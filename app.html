@@ -128,7 +128,7 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
     <div class="wide actions"><button type="button" class="btn" onclick="show('students')">Cancelar</button><button class="btn primary">Salvar avaliação cardiorrespiratória</button></div>
    </form></div>
   </section>
-  <div class="actions" style="justify-content:space-between;margin-top:20px"><span class="muted" style="font-size:9px">POSTURE_ANALYSIS · BETA 0.1 · armazenamento local</span><div class="toolbar"><button class="btn" onclick="exportData()">Exportar backup JSON</button><button class="btn" onclick="document.getElementById('import-file').click()">Importar backup</button><input id="import-file" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></div>
+  <div class="actions" style="justify-content:space-between;margin-top:20px"><span class="muted" style="font-size:9px">POSTURE_ANALYSIS · BETA 0.1 · armazenamento local</span><div class="toolbar"><button class="btn" onclick="exportData()">Exportar backup JSON</button><button class="btn" onclick="document.getElementById('import-file').click()">Importar backup</button><button class="btn danger" onclick="clearLocalData()">Limpar dados locais</button><input id="import-file" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></div>
  </div>
 </main>
 </div>
