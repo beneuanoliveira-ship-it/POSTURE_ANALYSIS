@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 <div class="field"><label for="sex">Sexo utilizado pela referência do teste</label><select id="sex" required><option value="">Selecione</option><option value="masculino">Masculino</option><option value="feminino">Feminino</option><option value="nao-informado">Prefiro não informar</option></select><span class="hint">Algumas equações e tabelas normativas dependem dessa variável.</span></div>
 <div class="field"><label for="weight">Massa corporal (kg)</label><input id="weight" type="number" min="20" max="350" step=".1" placeholder="Opcional"></div>
 <div class="field"><label for="height">Estatura (cm)</label><input id="height" type="number" min="100" max="230" step=".1" placeholder="Opcional"></div>
-</div><div class="actions"><span></span><button class="btn primary" type="button" onclick="go(2)">Continuar</button></div></section>
+</div><div class="actions"><span></span><button class="btn primary" type="button" onclick="validateProfile()">Continuar</button></div></section>
 <section class="panel hidden" id="page2"><h2>Anamnese inicial</h2><p class="sub">Perguntas de triagem e histórico. Marque somente o que se aplica. Nesta demonstração, não use informações reais.</p>
 <div class="field"><label>Atualmente pratica atividade física?</label><select id="activity"><option value="">Selecione</option><option value="regular">Sim, regularmente (3 ou mais dias/semana)</option><option value="some">Sim, ocasionalmente</option><option value="none">Não pratico atualmente</option></select></div>
 <div class="field" style="margin-top:14px"><label>Há quanto tempo pratica exercícios regularmente?</label><select id="experience"><option value="">Selecione</option><option value="long">Mais de 6 meses</option><option value="short">Até 6 meses</option><option value="none">Não pratico regularmente</option></select></div>
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 <label class="check"><input type="checkbox" name="risk" value="none">Nenhuma dessas situações se aplica</label>
 </div><span class="hint">Se houver qualquer condição, sintoma ou dúvida, a plataforma não libera automaticamente testes de esforço. É necessária avaliação individual por profissional habilitado e, quando indicado, orientação de saúde.</span></div>
 <div class="field" style="margin-top:14px"><label for="limitations">Outras observações relevantes (opcional)</label><textarea id="limitations" maxlength="500" placeholder="Não insira informações identificáveis ou dados clínicos reais nesta demonstração."></textarea></div>
-<div class="actions"><button class="btn" type="button" onclick="go(1)">Voltar</button><button class="btn primary" type="button" onclick="go(3)">Continuar</button></div></section>
+<div class="actions"><button class="btn" type="button" onclick="go(1)">Voltar</button><button class="btn primary" type="button" onclick="validateAnamnesis()">Continuar</button></div></section>
 <section class="panel hidden" id="page3"><h2>O que você deseja conhecer?</h2><p class="sub">Selecione um ou mais objetivos. Eles ajudam a organizar as possibilidades de avaliação, não determinam diagnóstico.</p>
 <div class="checks">
 <label class="check"><input type="checkbox" name="goal" value="cardio">Conhecer meu condicionamento cardiorrespiratório</label>
@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 <label class="check"><input type="checkbox" name="goal" value="progress">Acompanhar minha evolução ao longo do tempo</label>
 </div>
 <div class="field" style="margin-top:16px"><label for="focus">Existe algum teste ou avaliação que você já gostaria de realizar?</label><select id="focus"><option value="">Ainda não sei / quero uma sugestão</option><option value="cooper">Teste de Cooper (12 minutos)</option><option value="rockport">Teste de Rockport (1 milha)</option><option value="composition">Composição corporal</option><option value="postural">Avaliação postural</option></select></div>
-<div class="actions"><button class="btn" type="button" onclick="go(2)">Voltar</button><button class="btn primary" type="button" onclick="recommend()">Ver direcionamento</button></div></section>
+<div class="actions"><button class="btn" type="button" onclick="go(2)">Voltar</button><button class="btn primary" type="button" onclick="validateGoals()">Ver direcionamento</button></div></section>
 </form>
 <section class="panel hidden" id="page4"><div class="eyebrow">SEU PERFIL DE AVALIAÇÃO</div><h2>Possibilidades para sua próxima etapa</h2><p class="sub">As sugestões abaixo são organizadas a partir dos objetivos e das respostas informadas. A indicação final depende dos critérios de cada protocolo e da avaliação profissional.</p><div class="summary" id="summary"></div><div id="safety" class="notice hidden"></div><div class="recommendations" id="recommendations"></div><div class="actions"><button class="btn" onclick="go(3)">Revisar respostas</button><button class="btn primary" onclick="go(5)">Inserir meus resultados</button></div></section>
 <section class="panel hidden" id="page5"><div class="eyebrow">REGISTRO DE RESULTADOS</div><h2>Informe os resultados que recebeu</h2><p class="sub">Transcreva os valores do relatório ou do profissional. Não fazemos diagnóstico nem inventamos classificações. Nesta demonstração, os registros ficam no armazenamento local do navegador.</p><div class="field"><label for="resultType">Tipo de avaliação</label><select id="resultType" onchange="renderResultFields()"><option value="">Selecione</option><option value="cooper">Cooper · 12 minutos</option><option value="composition">Composição corporal</option><option value="postural">Observação postural</option><option value="other-cardio">Outro resultado cardiorrespiratório</option></select></div><div id="resultFields" class="grid" style="margin-top:16px"></div><div class="actions"><button class="btn" type="button" onclick="go(4)">Voltar</button><button class="btn primary" type="button" onclick="saveResult()">Gerar meu relatório</button></div></section><section class="panel hidden" id="page6"><div class="eyebrow">RELATÓRIO INDIVIDUAL</div><h2>Seus resultados registrados</h2><p class="sub">Resumo educativo dos dados informados. Confira se os valores e unidades correspondem ao documento original.</p><div id="reportOutput"></div><div class="actions"><button class="btn" onclick="go(5)">Editar resultado</button><button class="btn primary" onclick="window.print()">Imprimir / salvar PDF</button></div></section><p class="foot">POSTURE_ANALYSIS · PROTÓTIPO DE JORNADA DO ALUNO<br>As recomendações não são diagnóstico, prescrição ou autorização para exercício. A beta não deve receber dados reais.</p>
@@ -64,6 +64,25 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 const $=id=>document.getElementById(id);
 function go(n){for(let i=1;i<=6;i++)$('page'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=6;i++){$('s'+i).classList.toggle('active',i===n);$('s'+i).classList.toggle('done',i<n)}window.scrollTo({top:0,behavior:'smooth'})}
 function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
+function validateProfile(){
+ if(!$('name').value.trim()||!$('age').value||!$('sex').value){alert('Preencha a identificação fictícia, idade e sexo de referência antes de continuar.');return}
+ go(2);
+}
+function validateAnamnesis(){
+ if(!$('activity').value||!$('experience').value||!$('frequency').value||!$('duration').value||!$('exerciseType').value||!$('routine').value){alert('Complete as informações sobre prática, experiência, frequência, duração, atividade e rotina.');return}
+ if(!checked('risk').length){alert('Responda à pergunta de triagem. Se nenhuma situação se aplica, marque essa opção.');return}
+ const selected=checked('risk');
+ if(selected.includes('none')&&selected.length>1){alert('A opção “Nenhuma dessas situações” deve ser marcada sozinha.');return}
+ go(3);
+}
+function validateGoals(){
+ if(!checked('goal').length&&!$('focus').value){alert('Selecione ao menos um objetivo ou indique uma avaliação de interesse.');return}
+ recommend();
+}
+document.querySelectorAll('input[name="risk"]').forEach(input=>input.addEventListener('change',()=>{
+ if(input.value==='none'&&input.checked)document.querySelectorAll('input[name="risk"]').forEach(other=>{if(other!==input)other.checked=false});
+ else if(input.checked){const none=document.querySelector('input[name="risk"][value="none"]');if(none)none.checked=false}
+}));
 function recommend(){
  const f=$('intake');if(!$('name').value.trim()||!$('age').value||!$('sex').value||!$('activity').value){alert('Preencha nome de demonstração, idade, sexo de referência e nível de atividade.');go(1);return}
  const goals=checked('goal'),riskAnswers=checked('risk'),risks=riskAnswers.filter(x=>x!=='none'),activity=$('activity').value,experience=$('experience').value,focus=$('focus').value;
@@ -72,17 +91,20 @@ function recommend(){
  if(riskAnswers.includes('none')&&risks.length){alert('A opção “Nenhuma dessas situações” não pode ser marcada junto com outras condições.');go(2);return}
  const blocked=risks.length>0;const recs=[];
  const add=(title,tag,desc,extra='')=>recs.push({title,tag,desc,extra});
- if(goals.includes('cardio')||goals.includes('fitness')||focus==='cooper'||focus==='rockport'){
-  if(!blocked&&activity==='regular'&&experience==='long')add('Teste de Cooper · 12 minutos','Possibilidade a discutir','Pode ser considerado para avaliação indireta da aptidão cardiorrespiratória em pessoas familiarizadas com corrida. Exige protocolo padronizado, condições adequadas e supervisão profissional.');
-  else add('Avaliação cardiorrespiratória','Requer análise profissional','O objetivo foi identificado, mas o teste de esforço não deve ser recomendado automaticamente. Um profissional deve revisar histórico, sintomas, experiência e critérios do protocolo antes de escolher Cooper, Rockport ou outra opção.');
+ if(goals.includes('cardio')||focus==='cooper'||focus==='rockport'){
+  if(!blocked&&activity==='regular'&&experience==='long')add('Teste de Cooper · 12 minutos','Possibilidade a discutir','Pode ser considerado pelo profissional para avaliação indireta da aptidão cardiorrespiratória em pessoas familiarizadas com corrida. Exige protocolo padronizado, condições adequadas e supervisão.');
+  else add('Avaliação cardiorrespiratória','Requer análise profissional','O objetivo foi identificado, mas nenhum teste de esforço é indicado automaticamente. O profissional deve revisar histórico, sintomas, experiência, capacidade de execução e critérios do protocolo antes de escolher Cooper, Rockport ou outra opção.');
  }
+ if(goals.includes('fitness'))add('Avaliação da aptidão física geral','Seleção individualizada','A aptidão física geral envolve diferentes capacidades. A bateria de testes deve ser escolhida pelo profissional conforme objetivo, população, condições de realização e protocolos disponíveis; não existe uma bateria universal definida apenas pela anamnese.');
  if(goals.includes('body')||focus==='composition')add('Composição corporal','Módulo de avaliação','Você poderá registrar resultados obtidos por um profissional ou equipamento, identificando método, protocolo, data e unidade. A interpretação depende do método e da população de referência.');
  if(goals.includes('posture')||focus==='postural')add('Avaliação postural','Com supervisão profissional','A avaliação deve ser conduzida por profissional habilitado, com protocolo e condições de registro definidos. Fotografias e observações não constituem diagnóstico por si só.');
  if(goals.includes('progress'))add('Acompanhamento longitudinal','Planejamento de reavaliação','Para comparar resultados, mantenha método, equipamento, protocolo e condições tão consistentes quanto possível.');
  if(goals.length===0&&focus==='')add('Conversa inicial com profissional','Comece pelo objetivo','Selecione seus objetivos ou converse com um profissional para escolher avaliações pertinentes ao seu contexto.');
  if(blocked) $('safety').classList.remove('hidden'); else $('safety').classList.add('hidden');
  $('safety').textContent='Atenção: você marcou uma condição ou sintoma que requer cuidado. Este protótipo não indica teste físico nem oferece liberação. Procure avaliação individual de profissional habilitado e orientação de saúde quando apropriado.';
- $('summary').innerHTML='<div><small>Perfil</small><b>'+escapeHtml($('name').value)+' · '+$('age').value+' anos</b></div><div><small>Atividade atual</small><b>'+({'regular':'Regular','some':'Ocasional','none':'Sem prática atual'}[activity])+'</b></div><div><small>Objetivos selecionados</small><b>'+goals.length+'</b></div><div><small>Triagem</small><b>'+(blocked?'Revisão profissional necessária':'Sem sinalização marcada')+'</b></div>';
+ const goalLabels={cardio:'Condicionamento cardiorrespiratório',body:'Composição corporal',posture:'Postura e movimento',fitness:'Aptidão física geral',progress:'Acompanhamento da evolução'};
+ const selectedGoals=goals.map(g=>goalLabels[g]).filter(Boolean);
+ $('summary').innerHTML='<div><small>Perfil</small><b>'+escapeHtml($('name').value)+' · '+$('age').value+' anos</b></div><div><small>Atividade atual</small><b>'+({'regular':'Regular','some':'Ocasional','none':'Sem prática atual'}[activity])+'</b></div><div><small>Frequência semanal</small><b>'+escapeHtml($('frequency').selectedOptions[0].textContent)+'</b></div><div><small>Objetivos</small><b>'+escapeHtml(selectedGoals.join(' · ')||$('focus').selectedOptions[0].textContent)+'</b></div><div><small>Triagem declarada</small><b>'+(blocked?'Revisão profissional necessária':'Nenhuma situação assinalada; isso não representa liberação para testes')+'</b></div>';
  $('recommendations').innerHTML=recs.map(r=>'<article class="rec '+(blocked?'caution':'')+'"><span class="tag">'+r.tag+'</span><h3>'+r.title+'</h3><p>'+r.desc+'</p></article>').join('');
  go(4);
 }
@@ -108,7 +130,7 @@ function saveResult(){
  if(t==='composition'){if(!val('rWeight')&&!val('rFat')&&!val('rMuscle')){alert('Informe pelo menos um resultado.');return}title='Composição corporal';data={weightKg:val('rWeight'),bodyFatPercent:val('rFat'),muscleMass:val('rMuscle'),muscleMassUnit:val('rUnit'),method:val('rMethod'),notes:val('rNotes')};summary='Método: '+(val('rMethod')||'não informado')+' · valores transcritos pelo aluno'}
  if(t==='postural'){if(!val('rObservations')){alert('Informe as observações recebidas.');return}title='Observação postural informada';data={protocol:val('rProtocol'),observations:val('rObservations')};summary='Observações transcritas, sem interpretação diagnóstica'}
  if(t==='other-cardio'){if(!val('rValue')||!val('rProtocol')){alert('Informe o resultado e o nome do teste.');return}title=val('rProtocol');data={value:val('rValue'),unit:val('rUnit'),protocol:val('rProtocol'),notes:val('rNotes')};summary='Resultado informado: '+val('rValue')+' '+val('rUnit')}
- const profile={age:Number(val('age')),sex:val('sex'),weightKg:val('weight'),heightCm:val('height'),anamnesis:{activity:val('activity'),experience:val('experience'),frequency:val('frequency'),duration:val('duration'),exerciseType:val('exerciseType'),sleep:val('sleep'),routine:val('routine'),goals:checked('goal'),screening:checked('risk')}};
+ const profile={age:Number(val('age')),sex:val('sex'),weightKg:val('weight'),heightCm:val('height'),focus:val('focus'),anamnesis:{activity:val('activity'),experience:val('experience'),frequency:val('frequency'),duration:val('duration'),exerciseType:val('exerciseType'),sleep:val('sleep'),routine:val('routine'),limitations:val('limitations'),goals:checked('goal'),screening:checked('risk')}};
  try{
   const key='posture_analysis_mvp_v1',raw=localStorage.getItem(key),db=raw?JSON.parse(raw):{students:[],assessments:[]};
   if(!db||!Array.isArray(db.students)||!Array.isArray(db.assessments))throw new Error('Formato local incompatível');
