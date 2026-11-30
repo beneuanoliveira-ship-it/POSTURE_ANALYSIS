@@ -98,3 +98,9 @@ jobs:
           grep -q "studentId='+encodeURIComponent(studentId)" composicao.html
           grep -q "Voltar ao perfil do aluno e conferir o histórico" composicao.html
           grep -q "requestedStudent=new URLSearchParams(location.search)" app.html
+          grep -q "function comparableKey(a)" app.html
+          grep -q "Ver método e dados do registro" app.html
+          grep -q "d.protocol||''" app.html
+          grep -q "d.method&&d.formula&&d.sex" composicao.html
+          grep -q "d.device&&d.model&&d.tech&&d.config&&d.sex" composicao.html
+          grep -q "Equação: " composicao.html
