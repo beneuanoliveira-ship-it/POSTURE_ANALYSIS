@@ -28,7 +28,7 @@ const sandbox = {
   alert() {}
 };
 vm.createContext(sandbox);
-const executable = scripts[0][1] + '\n globalThis.__calcSkinfold = calcSkinfold;';
+const executable = scripts[0][1] + '\n globalThis.__calcSkinfold = calcSkinfold; globalThis.__biaInterpret = biaInterpret;';
 new vm.Script(executable, { filename: 'composicao-inline.js' }).runInContext(sandbox);
 const calc = sandbox.__calcSkinfold;
 
@@ -68,4 +68,23 @@ test('Durnin & Womersley rejeita idade sem faixa codificada', () => {
 
 test('densidade inválida não gera percentual de gordura', () => {
   assert.throws(() => calc('male', 25, 'jp3', [1000, 1000, 1000]), /densidade corporal/i);
+});
+
+test('bioimpedância calcula ângulo de fase a partir de R e Xc', () => {
+  const result = sandbox.__biaInterpret({
+    device: 'Aparelho teste', prep: 'Protocolo registrado', ratio: '',
+    phase: '', r: '500', xc: '50', fat: '', weight: '',
+    fatMass: '', tbw: ''
+  });
+  assert.ok(result.parts.some(part => part.includes('5.7°')));
+  assert.equal(result.flags.length, 0);
+});
+
+test('bioimpedância sinaliza ausência de condições pré-teste', () => {
+  const result = sandbox.__biaInterpret({
+    device: 'Aparelho teste', prep: ' ', ratio: '',
+    phase: '', r: '', xc: '', fat: '', weight: '',
+    fatMass: '', tbw: ''
+  });
+  assert.ok(result.flags.some(flag => /condições pré-teste/i.test(flag)));
 });
