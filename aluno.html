@@ -86,6 +86,42 @@ function recommend(){
  $('recommendations').innerHTML=recs.map(r=>'<article class="rec '+(blocked?'caution':'')+'"><span class="tag">'+r.tag+'</span><h3>'+r.title+'</h3><p>'+r.desc+'</p></article>').join('');
  go(4);
 }
+
+function renderResultFields(){
+ const t=$('resultType').value,el=$('resultFields');
+ const num=(id,label,placeholder='')=>'<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="number" min="0" step="0.1" placeholder="'+placeholder+'"></div>';
+ const txt=(id,label,placeholder='')=>'<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" placeholder="'+placeholder+'"></div>';
+ const date='<div class="field"><label for="rDate">Data da avaliação</label><input id="rDate" type="date"></div>';
+ let h='';
+ if(t==='cooper')h=num('rDistance','Distância percorrida em 12 minutos (m)','Ex.: 2400')+date+txt('rProtocol','Protocolo / fonte','Opcional')+'<div class="field wide"><label for="rNotes">Observações</label><textarea id="rNotes"></textarea></div>';
+ if(t==='composition')h=num('rWeight','Massa corporal (kg)')+num('rFat','Percentual de gordura (%)')+num('rMuscle','Massa muscular (valor)')+date+txt('rMethod','Método / equipamento','Ex.: bioimpedância, dobras, DEXA')+'<div class="field"><label for="rUnit">Unidade da massa muscular</label><select id="rUnit"><option>kg</option><option>%</option><option>Não informada</option></select></div><div class="field wide"><label for="rNotes">Outros valores / observações</label><textarea id="rNotes"></textarea></div>';
+ if(t==='postural')h=date+txt('rProtocol','Protocolo / método')+'<div class="field wide"><label for="rObservations">Observações recebidas do profissional</label><textarea id="rObservations" required placeholder="Transcreva os achados sem acrescentar diagnóstico."></textarea></div>';
+ if(t==='other-cardio')h=num('rValue','Resultado numérico')+txt('rUnit','Unidade','Ex.: bpm, mL/kg/min, m')+txt('rProtocol','Teste / protocolo')+date+'<div class="field wide"><label for="rNotes">Observações</label><textarea id="rNotes"></textarea></div>';
+ el.innerHTML=h||'<p class="hint">Selecione uma avaliação para exibir os campos.</p>';
+ const d=$('rDate');if(d)d.value=new Date().toISOString().slice(0,10);
+}
+function saveResult(){
+ const t=$('resultType').value;if(!t){alert('Selecione o tipo de avaliação.');return}
+ const val=id=>$(id)?.value?.trim()||'';
+ let modality=t==='composition'?'composition':t==='postural'?'postural':'cardio',title='',data={},summary='';
+ if(t==='cooper'){const d=Number(val('rDistance'));if(!d||d>100000){alert('Informe uma distância válida em metros.');return}title='Cooper · 12 minutos';data={protocol:'Cooper 12 minutos',distanceMeters:d,notes:val('rNotes')};summary='Distância informada: '+d+' m'}
+ if(t==='composition'){if(!val('rWeight')&&!val('rFat')&&!val('rMuscle')){alert('Informe pelo menos um resultado.');return}title='Composição corporal';data={weightKg:val('rWeight'),bodyFatPercent:val('rFat'),muscleMass:val('rMuscle'),muscleMassUnit:val('rUnit'),method:val('rMethod'),notes:val('rNotes')};summary='Método: '+(val('rMethod')||'não informado')+' · valores transcritos pelo aluno'}
+ if(t==='postural'){if(!val('rObservations')){alert('Informe as observações recebidas.');return}title='Observação postural informada';data={protocol:val('rProtocol'),observations:val('rObservations')};summary='Observações transcritas, sem interpretação diagnóstica'}
+ if(t==='other-cardio'){if(!val('rValue')||!val('rProtocol')){alert('Informe o resultado e o nome do teste.');return}title=val('rProtocol');data={value:val('rValue'),unit:val('rUnit'),protocol:val('rProtocol'),notes:val('rNotes')};summary='Resultado informado: '+val('rValue')+' '+val('rUnit')}
+ const profile={age:Number(val('age')),sex:val('sex'),weightKg:val('weight'),heightCm:val('height'),anamnesis:{activity:val('activity'),experience:val('experience'),frequency:val('frequency'),duration:val('duration'),exerciseType:val('exerciseType'),sleep:val('sleep'),routine:val('routine'),goals:checked('goal'),screening:checked('risk')}};
+ try{
+  const key='posture_analysis_mvp_v1',raw=localStorage.getItem(key),db=raw?JSON.parse(raw):{students:[],assessments:[]};
+  if(!db||!Array.isArray(db.students)||!Array.isArray(db.assessments))throw new Error('Formato local incompatível');
+  const name=$('name').value.trim(),existing=db.students.find(s=>s.name===name),studentId=existing?.id||'student-'+Date.now();
+  if(existing)existing.profile=profile;else db.students.push({id:studentId,name,dob:'',notes:'Perfil demonstrativo criado na jornada do aluno',createdAt:new Date().toISOString(),profile});
+  const date=val('rDate')||new Date().toISOString().slice(0,10);
+  db.assessments.push({id:'assessment-'+Date.now(),studentId,modality,title,date,origin:'Resultado informado pelo aluno · não verificado',summary,data:{...data,source:'student-entered',interpretationStatus:'descriptive-only'}});
+  localStorage.setItem(key,JSON.stringify(db));
+  const rows=[['Aluno',name],['Idade',profile.age+' anos'],['Avaliação',title],['Data',date],...Object.entries(data).filter(([k,v])=>v!==''&&v!==undefined).map(([k,v])=>[k,v])];
+  $('reportOutput').innerHTML='<div class="summary">'+rows.map(([k,v])=>'<div><small>'+escapeHtml(k)+'</small><b>'+escapeHtml(v)+'</b></div>').join('')+'</div><div class="notice">Este relatório reproduz informações digitadas por você. A plataforma não verificou o documento original, o método ou a execução do teste. Não há diagnóstico, classificação normativa ou recomendação de tratamento. Para interpretação individual, converse com o profissional responsável.</div>';
+  go(6);
+ }catch(e){alert('Não foi possível registrar neste navegador. O armazenamento pode estar indisponível ou conter dados incompatíveis.');}
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('intake').addEventListener('submit',e=>e.preventDefault());
 </script>
