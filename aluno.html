@@ -29,6 +29,13 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.
 <section class="panel hidden" id="page2"><h2>Anamnese inicial</h2><p class="sub">Perguntas de triagem e histórico. Marque somente o que se aplica. Nesta demonstração, não use informações reais.</p>
 <div class="field"><label>Atualmente pratica atividade física?</label><select id="activity"><option value="">Selecione</option><option value="regular">Sim, regularmente (3 ou mais dias/semana)</option><option value="some">Sim, ocasionalmente</option><option value="none">Não pratico atualmente</option></select></div>
 <div class="field" style="margin-top:14px"><label>Há quanto tempo pratica exercícios regularmente?</label><select id="experience"><option value="">Selecione</option><option value="long">Mais de 6 meses</option><option value="short">Até 6 meses</option><option value="none">Não pratico regularmente</option></select></div>
+<div class="grid" style="margin-top:14px">
+<div class="field"><label for="frequency">Frequência semanal atual</label><select id="frequency"><option value="">Selecione</option><option value="0">Não pratico</option><option value="1-2">1–2 dias</option><option value="3-4">3–4 dias</option><option value="5+">5 ou mais dias</option></select></div>
+<div class="field"><label for="duration">Duração habitual por sessão</label><select id="duration"><option value="">Selecione</option><option value="under30">Menos de 30 min</option><option value="30-60">30–60 min</option><option value="over60">Mais de 60 min</option></select></div>
+<div class="field"><label for="exerciseType">Atividades mais frequentes</label><select id="exerciseType"><option value="">Selecione</option><option>Musculação</option><option>Caminhada / corrida</option><option>Ciclismo</option><option>Esportes coletivos</option><option>Atividades aquáticas</option><option>Treinamento funcional</option><option>Outra / combinação</option><option>Não pratico</option></select></div>
+<div class="field"><label for="sleep">Sono habitual</label><select id="sleep"><option value="">Prefiro não informar</option><option value="under6">Menos de 6 horas</option><option value="6-8">Entre 6 e 8 horas</option><option value="over8">Mais de 8 horas</option><option value="variable">Muito variável</option></select></div>
+</div>
+<div class="field" style="margin-top:14px"><label for="routine">Como descreveria sua rotina diária?</label><select id="routine"><option value="">Selecione</option><option>Predominantemente sentado</option><option>Alterno períodos sentado e em pé</option><option>Predominantemente em pé / caminhando</option><option>Fisicamente ativa / trabalho intenso</option><option>Variável</option></select></div>
 <div class="field" style="margin-top:14px"><label>Assinale se existe alguma condição ou situação que mereça atenção antes de realizar testes físicos</label><div class="checks">
 <label class="check"><input type="checkbox" name="risk" value="cardiac">Doença cardiovascular conhecida ou orientação médica para evitar esforço</label>
 <label class="check"><input type="checkbox" name="risk" value="pressure">Pressão arterial não controlada ou condição metabólica relevante</label>
@@ -60,6 +67,7 @@ function checked(name){return [...document.querySelectorAll('input[name="'+name+
 function recommend(){
  const f=$('intake');if(!$('name').value.trim()||!$('age').value||!$('sex').value||!$('activity').value){alert('Preencha nome de demonstração, idade, sexo de referência e nível de atividade.');go(1);return}
  const goals=checked('goal'),riskAnswers=checked('risk'),risks=riskAnswers.filter(x=>x!=='none'),activity=$('activity').value,experience=$('experience').value,focus=$('focus').value;
+ if(!$('frequency').value||!$('duration').value||!$('exerciseType').value||!$('routine').value){alert('Complete as informações sobre frequência, duração, atividade e rotina.');go(2);return}
  if(!riskAnswers.length){alert('Responda à pergunta de triagem: marque nenhuma das situações ou selecione as que se aplicam.');go(2);return}
  if(riskAnswers.includes('none')&&risks.length){alert('A opção “Nenhuma dessas situações” não pode ser marcada junto com outras condições.');go(2);return}
  const blocked=risks.length>0;const recs=[];
