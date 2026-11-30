@@ -11,7 +11,7 @@ from app.consent import (
 )
 from app.models import (
     AuditEvent, MembershipRole, OrganizationMembership, RecordStatus,
-    SharingScope, SharingStatus, StudentIdentityAccess, StudentAuthorityType,
+    SharingScope, SharingStatus, StudentIdentityAccess, StudentAuthorityType, User,
 )
 
 
@@ -39,8 +39,7 @@ def setup_invitation(db):
         consent_text_version="consent-v1",
         expires_at=expires,
     )
-    student_user = db.query(type(origin_member)).session.query
-    identity_user = __import__("app.models", fromlist=["User"]).User(
+    identity_user = User(
         identity_provider="test", provider_subject="student"
     )
     db.add(identity_user)
