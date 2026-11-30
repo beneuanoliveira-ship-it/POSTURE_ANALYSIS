@@ -18,7 +18,8 @@ def test_shared_history_requires_consent_redacts_summary_and_honors_revocation()
             c.execute(text("""DO $$ BEGIN IF NOT EXISTS
               (SELECT 1 FROM pg_roles WHERE rolname='posture_share_test')
               THEN CREATE ROLE posture_share_test NOLOGIN NOSUPERUSER NOBYPASSRLS; END IF; END $$"""))
-            c.execute(text("GRANT USAGE ON SCHEMA public TO posture_share_test"))\n            c.execute(text("GRANT SELECT ON audit_events TO posture_share_test"))
+            c.execute(text("GRANT USAGE ON SCHEMA public TO posture_share_test"))
+            c.execute(text("GRANT SELECT ON audit_events TO posture_share_test"))
             c.execute(text("""GRANT EXECUTE ON FUNCTION
               public.posture_shared_assessment_history(uuid,uuid) TO posture_share_test"""))
         now=datetime.now(timezone.utc)
@@ -33,7 +34,8 @@ def test_shared_history_requires_consent_redacts_summary_and_honors_revocation()
             s.add_all([m1,m2]); s.flush()
             s.add_all([StudentOrganizationLink(student_id=student.id,organization_id=src.id,status=RecordStatus.ACTIVE),
               StudentOrganizationLink(student_id=student.id,organization_id=dst.id,status=RecordStatus.ACTIVE)])
-            s.flush()\n            a=Assessment(organization_id=src.id,student_id=student.id,created_by_membership_id=m1.id,
+            s.flush()
+            a=Assessment(organization_id=src.id,student_id=student.id,created_by_membership_id=m1.id,
               modality=AssessmentModality.POSTURAL,status=AssessmentStatus.COMPLETED,
               protocol_name="Postural protocol",protocol_version="1",performed_at=now,
               input_schema_version="1",raw_data={"private_capture":"never expose"})
