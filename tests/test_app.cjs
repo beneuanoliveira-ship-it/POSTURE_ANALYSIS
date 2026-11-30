@@ -29,3 +29,12 @@ test('editor de avaliações usa campos legíveis e preserva versões anteriores
   }
   assert.ok(!html.includes('Dados técnicos (JSON)'), 'O editor não deve exigir edição manual de JSON');
 });
+
+
+test('histórico de alterações permite restaurar versões com confirmação', () => {
+  const html = fs.readFileSync('app.html', 'utf8');
+  assert.ok(html.includes('function restoreAssessmentVersion(id,index)'));
+  assert.ok(html.includes('Restaurar esta versão'));
+  assert.ok(html.includes('Estado substituído por restauração de versão anterior'));
+  assert.ok(html.includes('Informe o nome do profissional que está restaurando esta versão'));
+});
