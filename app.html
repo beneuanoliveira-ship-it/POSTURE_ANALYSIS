@@ -291,5 +291,7 @@ function exportData(){let blob=new Blob([JSON.stringify({schema:'posture-analysi
 function importData(e){let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('O arquivo ultrapassa o limite de 2 MB desta versão beta.');e.target.value='';return}let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!isValidDB(x))throw Error('Estrutura inválida');if(!confirm('A importação substituirá os dados atualmente salvos neste navegador. Continuar?'))return;db={students:x.students,assessments:x.assessments};saveDB();toast('Backup importado')}catch(err){alert('Arquivo inválido ou incompatível. Os dados atuais foram preservados.')}e.target.value=''};reader.readAsText(f)}
 function clearLocalData(){if(!confirm('Isso apagará todos os alunos e registros salvos neste navegador. Exporte um backup antes, se precisar. Deseja continuar?'))return;db=emptyDB();selectedStudent=null;try{localStorage.removeItem(KEY)}catch(e){}document.getElementById('student-form-panel').classList.add('hidden');document.getElementById('student-detail').classList.add('hidden');renderAll();show('overview');toast('Dados locais removidos')}
 renderAll();
+const requestedStudent=new URLSearchParams(location.search).get('studentId');
+if(requestedStudent&&db.students.some(s=>s.id===requestedStudent)){openStudent(requestedStudent);}
 </script>
 </body></html>
