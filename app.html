@@ -59,11 +59,47 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
 @media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:14px}.top{padding:0 18px}.content{padding:25px 18px 42px}}
 @media(max-width:560px){.content{padding:20px 13px 36px}.heading h1{font-size:26px}.panel{padding:16px}.stat{padding:14px}.stat b{font-size:24px}}
 </style>
+
+<style id="unified-design-v2">
+:root{--navy:#0a1b33;--blue:#3569e8;--blue2:#edf3ff;--bg:#f4f7fc;--ink:#14243d;--muted:#73829a;--line:#e5ebf4;--shadow:0 16px 42px rgba(18,39,70,.065)}
+body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 82% 0%,#e8efff 0,transparent 34%),#f5f7fb;color:var(--ink);letter-spacing:-.015em}
+.shell{grid-template-columns:260px minmax(0,1fr)}
+.side{background:linear-gradient(165deg,#07172d 0%,#0d2748 58%,#153a67 100%);padding:25px 16px;box-shadow:10px 0 36px #10294a0b}
+.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#7da5ff,#2d60d8);box-shadow:0 8px 22px #020d2050}
+.brand{padding:4px 10px 30px}.brand strong{font:800 12px Manrope,sans-serif;letter-spacing:.045em}.brand small{font-size:8px;letter-spacing:.16em}
+.navlabel{padding:12px 12px;color:#91a8c8;font-size:9px;letter-spacing:.16em}
+.nav{gap:6px}.nav button,.nav a{border-radius:11px!important;padding:12px 13px!important;font-size:11px!important;transition:background .18s,color .18s,transform .18s}
+.nav button:hover,.nav a:hover{background:#ffffff12!important;color:white!important;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(110deg,#356de9,#2856bd)!important;box-shadow:0 8px 22px #020e2b55}
+.sidefoot{border-color:#ffffff20;font-size:9px;color:#a8bbd5}
+.top{height:72px;background:#ffffffd9;backdrop-filter:blur(16px);padding:0 clamp(18px,3vw,42px);border-bottom-color:#e8edf5}
+.crumb{font-size:11px;letter-spacing:.01em}.tag{background:#edf3ff;color:#315da9;border-color:#dce7fb;padding:8px 12px}
+.content{max-width:1480px;padding:36px clamp(18px,3vw,42px) 58px}
+.heading{align-items:center;margin-bottom:24px}.eyebrow{font-size:9px;letter-spacing:.17em}
+.heading h1{font:800 clamp(27px,3vw,34px) Manrope,sans-serif;letter-spacing:-.055em;margin:8px 0;color:#0c203b}
+.heading p{font-size:12px;max-width:650px;line-height:1.7;color:#77869d}
+.btn{border-radius:11px;padding:11px 15px;font-size:10px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px #13294a12}.btn.primary{background:linear-gradient(120deg,#3c76f1,#285bd0);border-color:#3569e8;box-shadow:0 7px 18px #3569e82c}
+.cards{gap:14px;margin-bottom:18px}.stat,.panel{border:1px solid #e7edf5;border-radius:17px;box-shadow:0 12px 34px rgba(21,44,77,.045)}
+.stat{padding:20px}.stat small{font-size:9px;letter-spacing:.12em;color:#8492a7}.stat b{font:800 30px Manrope,sans-serif;letter-spacing:-.05em;color:#122846}
+.panel{padding:22px;margin-bottom:17px}.panelhead{margin-bottom:16px}.panelhead h2{font:750 15px Manrope,sans-serif;letter-spacing:-.025em}.panelhead p{font-size:10px;color:#8592a6}
+.notice{border:1px solid #dfe9fb;background:linear-gradient(110deg,#f5f8ff,#eef4ff);border-radius:14px;padding:15px 17px;font-size:11px;line-height:1.7;color:#4e6382}
+.field label{font-size:10px;letter-spacing:.01em;color:#51647f}.field input,.field select,.field textarea{border:1px solid #dfe7f1;border-radius:11px;padding:12px 13px;font-size:11px;background:#fbfcfe;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#80a4f5;box-shadow:0 0 0 4px #3569e815;background:white}
+.tablewrap{border-radius:13px;border-color:#e9eef5}th{font-size:8px;letter-spacing:.13em;color:#8492a6}td{font-size:10px}
+.badge{border-radius:30px;background:#edf3ff;color:#315da9;padding:6px 9px}
+.historyitem{padding:15px 2px}.empty{padding:36px 12px;color:#8492a6}
+.toast{border-radius:12px;padding:14px 18px;box-shadow:0 14px 36px #071a3340}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:13px 15px}.brand{padding:0 8px 12px}.nav{gap:5px}.nav button,.nav a{padding:10px 12px!important}.content{padding:24px 18px 42px}}
+@media(max-width:560px){.content{padding:20px 13px 36px}.heading h1{font-size:26px}.stat{padding:15px}.stat b{font-size:25px}.panel{padding:16px}.top{height:60px}}
+</style>
 </head>
 <body>
 <div class="shell">
 <aside class="side">
- <div class="brand"><div class="mark">PA</div><div><strong>POSTURE_ANALYSIS</strong><small>ASSESSMENT PLATFORM</small></div></div>
+ <div class="brand"><div class="mark">PA</div><div><strong>POSTURE_ANALYSIS</strong><small>ASSESSMENT PLATFORM · BETA</small></div></div>
+ <div class="navlabel">NAVEGAÇÃO PRINCIPAL</div>
+ <a href="index.html" style="display:block;border-radius:11px;padding:12px 13px;color:#c0cfe2;font-size:11px;font-weight:700;text-decoration:none">⌂ &nbsp; Página inicial</a>
  <div class="navlabel">PLATAFORMA</div>
  <nav class="nav">
   <button class="active" data-view="overview">⌂ &nbsp; Visão geral</button>
@@ -72,7 +108,7 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
   <button data-view="cardio">♥ &nbsp; Avaliação cardiorrespiratória</button>
   <a href="composicao.html" style="display:block;border-radius:9px;padding:11px;color:#c0cfe2;font-size:11px;font-weight:700;text-decoration:none">◈ &nbsp; Composição corporal</a>
  </nav>
- <div class="sidefoot">Ambiente demonstrativo<br>Dados salvos neste navegador</div>
+ <div class="sidefoot">BETA 0.1 · AMBIENTE LOCAL<br>Somente dados fictícios</div>
 </aside>
 <main class="main">
  <header class="top"><div class="crumb">POSTURE_ANALYSIS / <b id="crumb">Visão geral</b></div><span class="tag">BETA 0.1 · AMBIENTE LOCAL</span></header>
