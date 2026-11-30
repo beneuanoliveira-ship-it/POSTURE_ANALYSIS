@@ -16,7 +16,7 @@ from app.models import (
 
 
 def setup_invitation(db):
-    from test_sharing import seed
+    from tests.test_sharing import seed
     user, recipient_org, assessment, _ = seed(db, status=SharingStatus.REVOKED)
     origin_member = db.query(OrganizationMembership).filter_by(
         organization_id=assessment.organization_id
