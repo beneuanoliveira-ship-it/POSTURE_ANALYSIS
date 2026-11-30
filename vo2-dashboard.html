@@ -28,6 +28,23 @@
 @media(max-width:1100px){.app{grid-template-columns:215px minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.layout,.bottomgrid{grid-template-columns:1fr}}
 @media(max-width:720px){.app{display:block}.sidebar{position:relative;height:auto;padding:13px;gap:12px}.brand{padding:2px 7px}.navgroup{display:flex;overflow:auto;gap:5px;padding-bottom:2px}.navlabel{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 11px}.navfoot{display:none}.topbar{height:54px;padding:0 15px}.content{padding:22px 15px 35px}.pagehead{align-items:flex-start;flex-direction:column}.pagehead .btn{width:100%}.pagehead h1{font-size:23px}.metrics{gap:9px}.metric{padding:13px}.metric-value{font-size:23px}.quick{grid-template-columns:1fr}.donutrow{gap:14px}.donut{width:112px;height:112px}.donut:after{inset:14px}.panel{padding:15px}.featurelist{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.metrics{grid-template-columns:1fr 1fr}.metric-value{font-size:21px}.demo{font-size:8px}.topright{gap:6px}}
+
+/* POSTURE_ANALYSIS · visual system refresh */
+:root{--navy:#0b1b33;--blue:#3569e8;--blue2:#edf3ff;--bg:#f5f7fb;--ink:#14233b;--muted:#7b899e;--line:#e5ebf3;--shadow:0 14px 38px rgba(14,35,67,.055)}
+body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 80% 0%,#edf3ff 0,transparent 34%),var(--bg);letter-spacing:-.012em}
+.sidebar{background:linear-gradient(180deg,#08172d 0%,#102b4d 100%);box-shadow:8px 0 30px #0a1d3610;padding:26px 15px}
+.brandmark{background:linear-gradient(145deg,#78a7ff,#2c5ed5);border-radius:13px;box-shadow:0 8px 20px #071a3b70}
+.navbtn{border-radius:10px;transition:background .2s,color .2s,transform .2s}.navbtn:hover{background:#ffffff12;color:#fff;transform:translateX(2px)}.navbtn.active{background:linear-gradient(110deg,#477bf0,#2d5ed2);box-shadow:0 8px 20px #061a3b66}
+.topbar{height:70px;padding:0 36px;background:#ffffffdf;backdrop-filter:blur(16px);border-bottom-color:#e8edf4}
+.content{max-width:1460px;padding:34px 36px 60px}
+.eyebrow{font-size:8px;letter-spacing:.19em}.pagehead{margin-bottom:27px}.pagehead h1{font:700 29px/1.18 Manrope,system-ui,sans-serif;letter-spacing:-.05em}.pagehead p{font-size:11px;line-height:1.7}
+.btn{border-radius:10px;padding:11px 15px;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #1c376018}.btn:not(.secondary):not(.ghost){background:linear-gradient(135deg,#4d7df0,#2e5fd7)}
+.metric,.panel{border-radius:15px;box-shadow:0 12px 32px #122b4a08}.metric{padding:19px;transition:transform .2s,border-color .2s}.metric:hover{transform:translateY(-2px);border-color:#d3def0}.metric-label{font-size:9px;letter-spacing:.025em}.metric-value{font:700 28px Manrope,system-ui,sans-serif;letter-spacing:-.05em}
+.panel{padding:21px}.panelhead h2{font:700 13px Manrope,system-ui,sans-serif}
+.select{border-radius:9px;padding:8px 10px;border-color:#e1e8f2}
+@media(max-width:900px){.sidebar{padding:12px 13px}.topbar{padding:0 17px}.content{padding:23px 17px 40px}}
+@media(max-width:560px){.content{padding:20px 13px 34px}.pagehead h1{font-size:25px}.metric{padding:14px}.metric-value{font-size:24px}.panel{padding:15px}.topbar{height:58px}}
+
 </style>
 </head>
 <body>
