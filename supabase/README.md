@@ -18,7 +18,8 @@ Esta pasta contém a primeira migration proposta para PostgreSQL/Supabase. **Ela
 - Profissionais só acessam alunos atribuídos; administradores institucionais têm acesso dentro da própria instituição.
 - O aluno autenticado acessa o próprio registro.
 - Criação de organização e membership inicial de administrador ocorre atomicamente por `public.create_organization(name)`.
-- Criação de memberships adicionais e atribuições aluno-profissional não está exposta ao navegador nesta etapa; exige fluxo confiável de convite/provisionamento.
+- Criação de aluno e atribuição ao profissional ocorre atomicamente por `public.create_student_for_professional(org_id, display_name, user_id)`. Se o aluno já tiver conta, ele precisa ter membership `student` ativa na instituição.
+- Criação de memberships adicionais continua reservada a um fluxo confiável de convite/provisionamento; a RPC de criação de aluno não cria contas nem envia convites.
 
 ## Fluxo local sugerido
 
