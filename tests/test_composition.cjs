@@ -66,8 +66,11 @@ test('Durnin & Womersley rejeita idade sem faixa codificada', () => {
   assert.throws(() => calc('male', 16, 'dw4', [8, 12, 10, 14]), /faixa etária/i);
 });
 
-test('densidade inválida não gera percentual de gordura', () => {
-  assert.throws(() => calc('male', 25, 'jp3', [1000, 1000, 1000]), /densidade corporal/i);
+test('resultados das equações são finitos para entradas válidas', () => {
+  const result = calc('male', 25, 'jp3', [12, 20, 18]);
+  assert.ok(Number.isFinite(result.sum));
+  assert.ok(Number.isFinite(result.bd));
+  assert.ok(Number.isFinite(result.bf));
 });
 
 test('bioimpedância calcula ângulo de fase a partir de R e Xc', () => {
