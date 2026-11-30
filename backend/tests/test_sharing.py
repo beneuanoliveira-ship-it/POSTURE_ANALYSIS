@@ -6,7 +6,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
 from app.models import (
-    Assessment, AssessmentModality, AssessmentStatus, Base, MembershipRole,
+    Assessment, AssessmentModality, AssessmentStatus, AuditEvent, Base, MembershipRole,
     Organization, OrganizationMembership, RecordStatus, SharingScope,
     SharingStatus, Student, StudentDataSharingAuthorization,
     StudentOrganizationLink, User,
@@ -83,6 +83,9 @@ def test_active_grant_allows_read_only_assessment_access(db):
         assessment_id=assessment.id, requested_category="BODY_COMPOSITION",
     )
     assert result.id == assessment.id
+    event = db.query(AuditEvent).filter_by(action="SHARED_ASSESSMENT_READ").one()
+    assert event.actor_user_id == user.id
+    assert event.resource_id == assessment.id
 
 
 def test_no_membership_denies_access(db):
@@ -136,6 +139,37 @@ def test_summary_scope_does_not_allow_detailed_access(db):
 
 def test_pending_authorization_denies_access(db):
     user, org, assessment, _ = seed(db, status=SharingStatus.PENDING_RECIPIENT)
+    with pytest.raises(SharedAccessDenied):
+        require_shared_assessment_access(
+            db, actor_user_id=user.id, recipient_organization_id=org.id,
+            assessment_id=assessment.id, requested_category="BODY_COMPOSITION",
+        )
+
+
+
+def test_inactive_recipient_student_link_denies_access(db):
+    user, org, assessment, _ = seed(db)
+    link = db.query(StudentOrganizationLink).filter_by(
+        student_id=assessment.student_id, organization_id=org.id
+    ).one()
+    link.status = RecordStatus.REVOKED
+    link.revoked_at = datetime.now(timezone.utc)
+    db.flush()
+    with pytest.raises(SharedAccessDenied):
+        require_shared_assessment_access(
+            db, actor_user_id=user.id, recipient_organization_id=org.id,
+            assessment_id=assessment.id, requested_category="BODY_COMPOSITION",
+        )
+
+
+def test_revoked_recipient_membership_denies_access(db):
+    user, org, assessment, _ = seed(db)
+    membership = db.query(OrganizationMembership).filter_by(
+        user_id=user.id, organization_id=org.id
+    ).one()
+    membership.status = RecordStatus.REVOKED
+    membership.revoked_at = datetime.now(timezone.utc)
+    db.flush()
     with pytest.raises(SharedAccessDenied):
         require_shared_assessment_access(
             db, actor_user_id=user.id, recipient_organization_id=org.id,
