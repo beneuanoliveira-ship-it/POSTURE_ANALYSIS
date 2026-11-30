@@ -78,3 +78,6 @@ jobs:
           grep -q "Não informe dados pessoais ou de saúde reais" aluno.html
           grep -q "Responda à pergunta de triagem" aluno.html
           grep -q "Revisão profissional necessária" aluno.html
+          grep -q "function saveResult" aluno.html
+          grep -q "reportOutput" aluno.html
+          grep -q "student-entered" aluno.html
