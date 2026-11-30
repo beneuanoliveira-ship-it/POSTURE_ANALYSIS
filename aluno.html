@@ -59,7 +59,9 @@ function go(n){for(let i=1;i<=4;i++)$('page'+i).classList.toggle('hidden',i!==n)
 function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
 function recommend(){
  const f=$('intake');if(!$('name').value.trim()||!$('age').value||!$('sex').value||!$('activity').value){alert('Preencha nome de demonstração, idade, sexo de referência e nível de atividade.');go(1);return}
- const goals=checked('goal'),risks=checked('risk').filter(x=>x!=='none'),activity=$('activity').value,experience=$('experience').value,focus=$('focus').value;
+ const goals=checked('goal'),riskAnswers=checked('risk'),risks=riskAnswers.filter(x=>x!=='none'),activity=$('activity').value,experience=$('experience').value,focus=$('focus').value;
+ if(!riskAnswers.length){alert('Responda à pergunta de triagem: marque nenhuma das situações ou selecione as que se aplicam.');go(2);return}
+ if(riskAnswers.includes('none')&&risks.length){alert('A opção “Nenhuma dessas situações” não pode ser marcada junto com outras condições.');go(2);return}
  const blocked=risks.length>0;const recs=[];
  const add=(title,tag,desc,extra='')=>recs.push({title,tag,desc,extra});
  if(goals.includes('cardio')||goals.includes('fitness')||focus==='cooper'||focus==='rockport'){
