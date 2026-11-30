@@ -32,6 +32,9 @@ test('sensitive writes have owner or assigned-professional checks', () => {
   assert.ok(sql.includes('assessments_insert_assigned_professional'));
   assert.ok(sql.includes('public.can_access_student(organization_id, student_id)'));
   assert.ok(sql.includes('assessment_revisions.assessment_id'));
+  assert.ok(sql.includes('foreign key (organization_id, student_id, anamnesis_id)'));
+  assert.ok(sql.includes('foreign key (organization_id, assessment_id)'));
+  assert.ok(sql.includes('foreign key (organization_id, student_id, supersedes_id)'));
 });
 
 test('historical tables do not expose update or delete policies', () => {
