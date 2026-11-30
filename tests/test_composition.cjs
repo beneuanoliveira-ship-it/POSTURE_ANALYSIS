@@ -20,6 +20,8 @@ const document = {
 };
 const sandbox = {
   document,
+  location: { search: '' },
+  URLSearchParams: class { constructor() {} get() { return null; } },
   localStorage: { getItem() { return JSON.stringify({ students: [], assessments: [] }); }, setItem() {} },
   Date,
   Math,
