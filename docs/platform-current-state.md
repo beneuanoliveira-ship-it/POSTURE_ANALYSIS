@@ -37,3 +37,9 @@ Campos de protocolo, equipamento, modelo, tecnologia, configuração e condiçõ
 ## Jornada do aluno — desenvolvimento
 
 Foi criada em branch separada uma jornada demonstrativa de cadastro, anamnese contextual e direcionamento por objetivos. Ela não persiste respostas, não faz triagem clínica validada, não calcula aptidão e não libera testes de esforço. Ver [matriz de anamnese e direcionamento](student-intake-routing-matrix.md). A funcionalidade aguarda revisão e não integra a versão principal publicada.
+
+## Controle de qualidade dos registros — desenvolvimento
+
+Antes de salvar, os formulários apresentam uma confirmação quando identificam avisos metodológicos. No módulo postural, os avisos consideram protocolo/método, descrição das limitações técnicas e presença de medidas quantitativas. No cardiorrespiratório, consideram resultado numérico, protocolo/versão, equipamento no CPET direto e descrição das condições do teste. Em dobras cutâneas, consideram observações técnicas e massa corporal para estimativas de compartimentos em quilogramas. Na bioimpedância, consideram modelo, tecnologia, configuração, sexo/equação e condições pré-teste.
+
+Esses itens são avisos, não erros impeditivos: o profissional pode retornar ao formulário ou confirmar o salvamento. As respostas ficam armazenadas em `data.qualityWarnings` e são exibidas no histórico e nos relatórios individuais/consolidados. A ausência de avisos significa apenas que esta lista de verificações não encontrou pendências; não certifica precisão, validade, padronização, segurança clínica ou qualidade efetiva da coleta. Registros anteriores à implementação podem não conter essa informação.
