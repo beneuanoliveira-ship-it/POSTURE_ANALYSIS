@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
@@ -45,4 +45,4 @@ def readiness():
             connection.execute(text("SELECT 1"))
         return {"status": "ready", "database": "connected"}
     except Exception:
-        return {"status": "not_ready", "database": "unavailable"}
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Database unavailable")
