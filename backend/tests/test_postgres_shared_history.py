@@ -18,7 +18,7 @@ def test_shared_history_requires_consent_redacts_summary_and_honors_revocation()
             c.execute(text("""DO $$ BEGIN IF NOT EXISTS
               (SELECT 1 FROM pg_roles WHERE rolname='posture_share_test')
               THEN CREATE ROLE posture_share_test NOLOGIN NOSUPERUSER NOBYPASSRLS; END IF; END $$"""))
-            c.execute(text("GRANT USAGE ON SCHEMA public TO posture_share_test"))
+            c.execute(text("GRANT USAGE ON SCHEMA public TO posture_share_test"))\n            c.execute(text("GRANT SELECT ON audit_events TO posture_share_test"))
             c.execute(text("""GRANT EXECUTE ON FUNCTION
               public.posture_shared_assessment_history(uuid,uuid) TO posture_share_test"""))
         now=datetime.now(timezone.utc)
