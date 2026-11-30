@@ -335,7 +335,7 @@ create policy revisions_insert_authorized on public.assessment_revisions
   );
 
 -- Explicit SQL privileges: RLS policies do not replace table privileges.
-revoke all on all tables in schema public from anon, authenticated;
+revoke all on public.profiles, public.organizations, public.organization_memberships, public.students, public.student_professional_assignments, public.consents, public.anamneses, public.anamnesis_reviews, public.assessments, public.assessment_revisions from anon, authenticated;
 grant select, insert, update on public.profiles to authenticated;
 grant select on public.organizations, public.organization_memberships to authenticated;
 grant select, insert on public.students to authenticated;
