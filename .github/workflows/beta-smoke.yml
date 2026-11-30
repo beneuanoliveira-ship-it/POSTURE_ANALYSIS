@@ -148,6 +148,8 @@ jobs:
           grep -q "function restoreAssessmentVersion(id,index)" app.html
           grep -q "Histórico de revisões" app.html
           grep -q "if(!reviewer)" app.html
+          grep -q "existing=id?db.students.find(s=>s.id===id):null" app.html
+          grep -q "\.\.\.(existing||{})" app.html
           grep -q "Restaurar esta versão" app.html
           grep -q "Estado substituído por restauração de versão anterior" app.html
           grep -q "Consultar versão anterior" app.html
