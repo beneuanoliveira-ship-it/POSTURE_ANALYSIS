@@ -116,3 +116,21 @@ test('Jackson, Pollock & Ward 7 dobras feminino usa coeficientes específicos', 
   assert.ok(Math.abs(result.bd - density) < 1e-12);
   assert.ok(Math.abs(result.bf - (495 / density - 450)) < 1e-10);
 });
+
+test('bioimpedância compara percentual de gordura com massa de gordura informada', () => {
+  const result = sandbox.__biaInterpret({
+    device: 'Aparelho teste', prep: 'Condições registradas', ratio: '',
+    phase: '', r: '', xc: '', fat: '20', weight: '80',
+    fatMass: '18', lean: '', tbw: ''
+  });
+  assert.ok(result.parts.some(part => part.includes('2.0 kg de diferença absoluta')));
+});
+
+test('bioimpedância confere a soma dos compartimentos com a massa corporal', () => {
+  const result = sandbox.__biaInterpret({
+    device: 'Aparelho teste', prep: 'Condições registradas', ratio: '',
+    phase: '', r: '', xc: '', fat: '', weight: '80',
+    fatMass: '20', lean: '58', tbw: ''
+  });
+  assert.ok(result.parts.some(part => part.includes('2.0 kg; diferença')));
+});
