@@ -4,7 +4,6 @@ Authentication is OIDC JWT only. The user UUID is resolved server-side from
 (issuer, subject); actor identifiers are never accepted from request payloads.
 """
 import os
-from datetime import datetime, timezone
 from uuid import UUID
 
 import jwt
@@ -54,6 +53,9 @@ class InvitationInput(BaseModel):
     consent_text_version: str = Field(min_length=1, max_length=40)
     expires_at: datetime
 
+    class Config:
+        extra = "forbid"
+
 
 def get_session():
     if SessionLocal is None:
@@ -93,8 +95,21 @@ def get_principal(
 
 @app.get("/health")
 def health():
-    configured = SessionLocal is not None and _jwks is not None
-    return {"status": "ready" if configured else "not_configured", "version": "0.1.0"}
+    """Liveness endpoint; does not imply database connectivity."""
+    return {"status": "alive", "version": "0.1.0"}
+
+
+@app.get("/ready")
+def readiness():
+    """Readiness endpoint that verifies configuration and database connectivity."""
+    if SessionLocal is None or _jwks is None:
+        raise HTTPException(status_code=503, detail="API database/OIDC configuration is incomplete")
+    try:
+        with SessionLocal() as session:
+            session.execute(text("SELECT 1"))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database is unavailable")
+    return {"status": "ready", "version": "0.1.0"}
 
 
 @app.post("/v1/sharing/invitations", status_code=201)
