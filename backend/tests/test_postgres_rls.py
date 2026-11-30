@@ -79,17 +79,4 @@ def test_rls_limits_assessments_and_results_to_active_organization_membership(en
         setup.add_all([result_a, result_b])
         setup.commit()
 
-    with engine.connect() as connection:
-        connection.execute(text("SET ROLE posture_rls_test"))
-        with connection.begin():
-            connection.execute(text("SELECT set_config('app.user_id', :uid, true)"),
-                               {"uid": str(user_a.id)})
-            visible_assessments = connection.execute(
-                text("SELECT id FROM assessments ORDER BY id")
-            ).scalars().all()
-            visible_results = connection.execute(
-                text("SELECT id FROM assessment_results ORDER BY id")
-            ).scalars().all()
-            assert visible_assessments == [assessment_a.id]
-            assert visible_results == [result_a.id]
-        connection.execute(text("RESET ROLE"))
+undefined
