@@ -15,12 +15,14 @@ class FakeJwks:
         raise ValueError("invalid token")
 
 
-def test_health_reports_missing_configuration(monkeypatch):
+def test_health_is_liveness_even_without_configuration(monkeypatch):
     monkeypatch.setattr(api, "SessionLocal", None)
     monkeypatch.setattr(api, "_jwks", None)
     response = TestClient(api.app).get("/health")
     assert response.status_code == 200
-    assert response.json()["status"] == "not_configured"
+    assert response.json()["status"] == "alive"
+    readiness = TestClient(api.app).get("/ready")
+    assert readiness.status_code == 503
 
 
 def test_protected_endpoint_rejects_missing_bearer(monkeypatch):
@@ -79,7 +81,7 @@ def test_invitation_payload_rejects_client_supplied_actor_identity():
         "actor_user_id": str(uuid4()),
     }
     with pytest.raises(ValidationError):
-        api.InvitationInput.model_validate(payload)
+        api.InvitationInput.parse_obj(payload)
 
 
 def test_readiness_returns_503_when_database_is_unavailable(monkeypatch):
