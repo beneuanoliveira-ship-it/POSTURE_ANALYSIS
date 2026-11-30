@@ -241,8 +241,7 @@ create policy profiles_update_self on public.profiles
 
 create policy organizations_select_member on public.organizations
   for select to authenticated using (public.is_active_org_member(id));
-create policy organizations_insert_creator on public.organizations
-  for insert to authenticated with check (created_by = auth.uid());
+-- Organization creation and initial admin membership are atomic through create_organization().
 
 create policy memberships_select_self_or_admin on public.organization_memberships
   for select to authenticated using (
@@ -277,10 +276,15 @@ create policy assignments_select_authorized on public.student_professional_assig
 
 create policy consents_select_authorized on public.consents
   for select to authenticated using (public.can_access_student(organization_id, student_id));
-create policy consents_insert_self_or_staff on public.consents
+create policy consents_insert_student_self on public.consents
   for insert to authenticated with check (
     recorded_by = auth.uid()
-    and public.can_access_student(organization_id, student_id)
+    and exists (
+      select 1 from public.students s
+      where s.id = consents.student_id
+        and s.organization_id = consents.organization_id
+        and s.user_id = auth.uid()
+    )
   );
 
 create policy anamneses_select_authorized on public.anamneses
@@ -324,7 +328,21 @@ create policy revisions_insert_authorized on public.assessment_revisions
   for insert to authenticated with check (
     changed_by = auth.uid()
     and public.is_active_org_member(organization_id, array['professional','admin']::public.member_role[])
+    and public.can_access_student(
+      organization_id,
+      (select a.student_id from public.assessments a where a.id = assessment_revisions.assessment_id)
+    )
   );
+
+-- Explicit SQL privileges: RLS policies do not replace table privileges.
+revoke all on all tables in schema public from anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.organizations, public.organization_memberships to authenticated;
+grant select, insert on public.students to authenticated;
+grant update (display_name, administrative_data) on public.students to authenticated;
+grant select on public.student_professional_assignments to authenticated;
+grant select, insert on public.consents, public.anamneses, public.anamnesis_reviews,
+  public.assessments, public.assessment_revisions to authenticated;
 
 -- No UPDATE/DELETE policies are defined for anamneses, reviews, consents or revisions:
 -- preserve history by appending new versions/events instead of silently rewriting records.
