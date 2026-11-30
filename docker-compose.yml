@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-posture_analysis}
+      POSTGRES_USER: ${POSTGRES_USER:-posture}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-posture_dev_only}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - posture_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-posture} -d ${POSTGRES_DB:-posture_analysis}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://posture:posture_dev_only@db:5432/posture_analysis}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  posture_pgdata:
