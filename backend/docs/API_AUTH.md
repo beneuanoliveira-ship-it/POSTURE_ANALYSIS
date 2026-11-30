@@ -15,7 +15,24 @@ Do not commit secrets, signing keys, database passwords, or real access tokens. 
 
 ## Database execution privilege
 
-The shared-history SQL function revokes execution from `PUBLIC`. After creating a dedicated least-privilege backend database role, grant only that role permission to call the function:
+The shared-history SQL function revokes execution from `PUBLIC`. Its `SECURITY DEFINER` owner is security-critical: the function reads tables protected by forced RLS, so in production it must be owned by a dedicated non-login role with `BYPASSRLS`, not by the runtime API role and not by an unrestricted application login. Have the database administrator provision the role and narrow grants before deployment. For example:
+
+```sql
+CREATE ROLE posture_share_reader NOLOGIN BYPASSRLS;
+GRANT USAGE ON SCHEMA public TO posture_share_reader;
+GRANT SELECT ON TABLE public.assessments, public.assessment_results,
+  public.organization_memberships, public.student_organization_links,
+  public.student_data_sharing_authorizations TO posture_share_reader;
+GRANT INSERT ON TABLE public.audit_events TO posture_share_reader;
+GRANT EXECUTE ON FUNCTION public.posture_current_user_id() TO posture_share_reader;
+GRANT posture_share_reader TO migration_owner;
+ALTER FUNCTION public.posture_shared_assessment_history(uuid, uuid)
+  OWNER TO posture_share_reader;
+```
+
+Replace `migration_owner` with the controlled migration principal. The DBA must verify that the role can be provisioned under the managed PostgreSQL provider's privilege model. Do not grant `BYPASSRLS` to the API runtime role. The runtime role receives only the function execution grant below and the minimum CRUD permissions required by its API workflows.
+
+After the owner is configured, grant only the runtime backend role permission to call the function:
 
 ```sql
 GRANT EXECUTE ON FUNCTION public.posture_shared_assessment_history(uuid, uuid) TO posture_api;
