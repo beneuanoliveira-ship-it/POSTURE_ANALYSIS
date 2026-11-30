@@ -141,9 +141,9 @@ test('bioimpedância confere a soma dos compartimentos com a massa corporal', ()
 test('histórico mostra tendências por método/equipamento sem misturar modalidades', () => {
   const host = document.getElementById('progress');
   sandbox.__renderProgress([
-    { date: '2026-01-01T10:00', data: { method: 'jp3', formula: 'Jackson & Pollock 3', bodyFatPercent: 18.2 } },
-    { date: '2026-02-01T10:00', data: { method: 'jp3', formula: 'Jackson & Pollock 3', bodyFatPercent: 17.4 } },
-    { date: '2026-01-15T10:00', data: { device: 'BIA A', model: 'X', fat: '19.1' } }
+    { date: '2026-01-01T10:00', data: { method: 'jp3', formula: 'Jackson & Pollock 3', sex: 'male', bodyFatPercent: 18.2 } },
+    { date: '2026-02-01T10:00', data: { method: 'jp3', formula: 'Jackson & Pollock 3', sex: 'male', bodyFatPercent: 17.4 } },
+    { date: '2026-01-15T10:00', data: { device: 'BIA A', model: 'X', tech: 'Multifrequencial', config: 'Pé a pé', sex: 'male', fat: '19.1' } }
   ]);
   assert.match(host.innerHTML, /Jackson &amp; Pollock 3/);
   assert.match(host.innerHTML, /Bioimpedância · BIA A X/);
