@@ -15,7 +15,7 @@ from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.consent import (
-    ConsentWorkflowDenied, accept_sharing_invitation,
+    ConsentWorkflowDenied, ConsentWorkflowExpired, accept_sharing_invitation,
     confirm_student_authorization, create_sharing_invitation,
     revoke_student_authorization,
 )
@@ -151,6 +151,9 @@ def confirm(
         )
         session.commit()
         return {"authorization_id": str(grant.id), "status": grant.status.value}
+    except ConsentWorkflowExpired as exc:
+        session.commit()
+        raise HTTPException(status_code=410, detail=str(exc))
     except ConsentWorkflowDenied as exc:
         session.rollback()
         raise HTTPException(status_code=403, detail=str(exc))
@@ -168,6 +171,9 @@ def accept(
         )
         session.commit()
         return {"authorization_id": str(grant.id), "status": grant.status.value}
+    except ConsentWorkflowExpired as exc:
+        session.commit()
+        raise HTTPException(status_code=410, detail=str(exc))
     except ConsentWorkflowDenied as exc:
         session.rollback()
         raise HTTPException(status_code=403, detail=str(exc))
