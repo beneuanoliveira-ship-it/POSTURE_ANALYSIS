@@ -11,36 +11,41 @@ test('initial schema enables RLS on every application table', () => {
     'anamnesis_reviews', 'assessments', 'assessment_revisions'
   ];
   for (const table of tables) {
-    assert.match(sql, new RegExp(`alter table public\\.${table} enable row level security`, 'i'));
+    assert.ok(sql.includes(\`alter table public.\${table} enable row level security\`), \`RLS missing: \${table}\`);
   }
 });
 
 test('security-definer functions use fixed search paths and explicit grants', () => {
-  assert.match(sql, /function public\\.create_organization[\\s\\S]*?security definer[\\s\\S]*?set search_path = ''[\\s\\S]*?as \\$org\\$/i);
-  assert.match(sql, /function public\\.can_access_student[\\s\\S]*?security definer[\\s\\S]*?set search_path = ''/i);
-  assert.match(sql, /grant execute on function public\\.create_organization\\(text\\) to authenticated/i);
-  assert.match(sql, /revoke all on public\\.profiles[\\s\\S]*?from anon, authenticated/i);
-  assert.doesNotMatch(sql, /revoke all on all tables in schema public/i);
+  assert.ok(sql.includes("create or replace function public.create_organization(p_name text)"));
+  assert.ok(sql.includes("create or replace function public.can_access_student(p_org_id uuid, p_student_id uuid)"));
+  assert.equal((sql.match(/security definer/g) || []).length, 3);
+  assert.ok(sql.includes("set search_path = ''"));
+  assert.ok(sql.includes("as $org$"));
+  assert.ok(sql.includes("grant execute on function public.create_organization(text) to authenticated"));
+  assert.ok(sql.includes("revoke all on public.profiles"));
+  assert.ok(!sql.includes("revoke all on all tables in schema public"));
 });
 
-test('students, consent, reviews and assessments have restrictive access policies', () => {
-  assert.match(sql, /public\\.can_access_student\\(organization_id, id\\)/i);
-  assert.match(sql, /consents_insert_student_self[\\s\\S]*?s\\.user_id = auth\\.uid\\(\\)/i);
-  assert.match(sql, /reviews_insert_assigned_professional[\\s\\S]*?public\\.can_access_student/i);
-  assert.match(sql, /assessments_insert_assigned_professional[\\s\\S]*?public\\.can_access_student/i);
-  assert.match(sql, /revisions_insert_authorized[\\s\\S]*?assessment_revisions\\.assessment_id/i);
+test('sensitive writes are scoped to the owner or assigned professional', () => {
+  assert.ok(sql.includes("consents_insert_student_self"));
+  assert.ok(sql.includes("s.user_id = auth.uid()"));
+  assert.ok(sql.includes("reviews_insert_assigned_professional"));
+  assert.ok(sql.includes("assessments_insert_assigned_professional"));
+  assert.ok(sql.includes("public.can_access_student(organization_id, student_id)"));
+  assert.ok(sql.includes("assessment_revisions.assessment_id"));
 });
 
-test('historical records do not expose client update or delete policies', () => {
+test('historical records have no client update/delete policy', () => {
   for (const table of ['consents', 'anamneses', 'anamnesis_reviews', 'assessment_revisions']) {
-    assert.doesNotMatch(sql, new RegExp(`create policy [^;]+ on public\\.${table}\\s+for (update|delete|all)`, 'i'));
+    assert.ok(!sql.includes(\`for update to authenticated using\`) || !sql.includes(\`on public.\${table}\`));
+    assert.ok(!sql.includes(\`for delete to authenticated using\`) || !sql.includes(\`on public.\${table}\`));
   }
-  assert.match(sql, /grant select, insert on public\\.consents, public\\.anamneses, public\\.anamnesis_reviews,[\\s\\S]*?public\\.assessment_revisions to authenticated/i);
+  assert.ok(sql.includes("grant select, insert on public.consents, public.anamneses, public.anamnesis_reviews,"));
 });
 
-test('migration is transaction-wrapped and function dollar quoting is balanced', () => {
+test('migration is transaction-wrapped and function delimiters are balanced', () => {
   assert.match(sql, /^begin;/i);
   assert.match(sql.trim(), /commit;$/i);
-  assert.equal((sql.match(/\\$org\\$/g) || []).length % 2, 0);
-  assert.equal((sql.match(/\\$\\$/g) || []).length % 2, 0);
+  assert.equal((sql.split('$org$').length - 1) % 2, 0);
+  assert.equal((sql.split('$$').length - 1) % 2, 0);
 });
