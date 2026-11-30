@@ -69,3 +69,16 @@ A anamnese pode conter dados pessoais sensíveis. Antes de habilitar coleta real
 ## 7. Referências e proveniência
 
 Este documento registra a lógica conservadora do protótipo e os limites já documentados no estado funcional da plataforma. Não introduz limiares clínicos nem declara validação de instrumentos. Cada protocolo futuro deverá receber sua própria ficha de evidência com referência primária, amostra, população, procedimentos, critérios de interrupção e limitações.
+
+## 8. Contrato de registro demonstrativo de resultados
+
+A jornada experimental grava os resultados no mesmo esquema local `posture_analysis_mvp_v1` utilizado pelo painel profissional, para permitir que registros de teste apareçam no histórico integrado quando acessados no mesmo navegador.
+
+- Perfil: identificador, nome fictício e objeto adicional `profile` com dados contextuais e respostas da anamnese.
+- Avaliação: `studentId`, modalidade (`cardio`, `composition`, `postural`), título, data, origem explícita como resultado informado pelo aluno, resumo e `data`.
+- Campos específicos mantêm unidades e proveniência. Cooper armazena distância informada e calcula apenas ritmo/velocidade médios aritméticos a partir dos 12 minutos; não estima VO₂ nem classifica desempenho.
+- Composição corporal mantém separados peso, percentual de gordura, massa muscular, unidade e método declarado. Não recalcula nem atribui faixa normativa.
+- Postura aceita apenas transcrição de observações recebidas; não emite interpretação diagnóstica.
+- O relatório identifica que os dados foram informados pelo aluno e não verificados.
+
+**Limite crítico:** esse compartilhamento é apenas local, no mesmo navegador e origem web. Não sincroniza entre dispositivos nem transmite ao profissional. A persistência local da beta não é adequada para dados pessoais/sensíveis reais. A migração para servidor exige autenticação, autorização e consentimento, validação de schema no backend e revisão LGPD.
