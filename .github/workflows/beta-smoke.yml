@@ -132,3 +132,9 @@ jobs:
           grep -q "Postural:" app.html
           grep -q "Cardiorrespiratória:" app.html
           grep -q "Composição:" app.html
+          grep -q "function editAssessment(id)" app.html
+          grep -q "function assessmentChangeHistory(a)" app.html
+          grep -q "previousRecord:before" app.html
+          grep -q "changedBy:editor" app.html
+          grep -q "Edição manual do registro" app.html
+          grep -q "assessment-edit-form" app.html
