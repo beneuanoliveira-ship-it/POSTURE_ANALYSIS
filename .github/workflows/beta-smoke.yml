@@ -93,3 +93,8 @@ jobs:
           grep -q "review-protocol" app.html
           grep -q "Revisão da anamnese" app.html
           grep -q "Registrar uma revisão não significa liberar" app.html
+          grep -q "function openPlannedAssessment(id,protocol)" app.html
+          grep -q "renderPlannedAssessmentActions(s.id,selected)" app.html
+          grep -q "studentId='+encodeURIComponent(studentId)" composicao.html
+          grep -q "Voltar ao perfil do aluno e conferir o histórico" composicao.html
+          grep -q "requestedStudent=new URLSearchParams(location.search)" app.html
