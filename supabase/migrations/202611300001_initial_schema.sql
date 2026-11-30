@@ -186,6 +186,48 @@ begin
 end;
 $org$;
 
+create or replace function public.create_student_for_professional(
+  p_org_id uuid,
+  p_display_name text,
+  p_user_id uuid default null
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $student$
+declare
+  v_student_id uuid;
+begin
+  if auth.uid() is null
+     or not public.is_active_org_member(p_org_id, array['professional','admin']::public.member_role[]) then
+    raise exception 'Not authorized to create a student in this organization';
+  end if;
+  if p_display_name is null or length(trim(p_display_name)) < 1 or length(trim(p_display_name)) > 180 then
+    raise exception 'Invalid student display name';
+  end if;
+  if p_user_id is not null and not exists (
+    select 1 from public.organization_memberships m
+    where m.organization_id = p_org_id
+      and m.user_id = p_user_id
+      and m.role = 'student'
+      and m.active
+  ) then
+    raise exception 'Student account must have an active student membership';
+  end if;
+
+  insert into public.students (organization_id, user_id, created_by, display_name)
+  values (p_org_id, p_user_id, auth.uid(), trim(p_display_name))
+  returning id into v_student_id;
+
+  insert into public.student_professional_assignments
+    (organization_id, student_id, professional_user_id, assigned_by)
+  values (p_org_id, v_student_id, auth.uid(), auth.uid());
+
+  return v_student_id;
+end;
+$student$;
+
 create or replace function public.can_access_student(p_org_id uuid, p_student_id uuid)
 returns boolean
 language sql
@@ -217,9 +259,9 @@ as $$
 $$;
 
 revoke all on function public.is_active_org_member(uuid, public.member_role[]) from public;
-revoke all on function public.can_access_student(uuid, uuid) from public;\nrevoke all on function public.create_organization(text) from public;
+revoke all on function public.can_access_student(uuid, uuid) from public;\nrevoke all on function public.create_organization(text) from public;\nrevoke all on function public.create_student_for_professional(uuid, text, uuid) from public;
 grant execute on function public.is_active_org_member(uuid, public.member_role[]) to authenticated;
-grant execute on function public.can_access_student(uuid, uuid) to authenticated;\ngrant execute on function public.create_organization(text) to authenticated;
+grant execute on function public.can_access_student(uuid, uuid) to authenticated;\ngrant execute on function public.create_organization(text) to authenticated;\ngrant execute on function public.create_student_for_professional(uuid, text, uuid) to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.organizations enable row level security;
@@ -258,7 +300,7 @@ create policy students_insert_authorized on public.students
     created_by = auth.uid()
     and (
       (user_id = auth.uid() and public.is_active_org_member(organization_id, array['student']::public.member_role[]))
-      or public.is_active_org_member(organization_id, array['professional','admin']::public.member_role[])
+      or public.is_active_org_member(organization_id, array['admin']::public.member_role[])
     )
   );
 create policy students_update_authorized on public.students
