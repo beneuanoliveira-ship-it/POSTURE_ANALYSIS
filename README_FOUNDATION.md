@@ -31,6 +31,8 @@ The current entities are an initial schema proposal and must be reviewed before 
    docker compose up --build
    ```
 
+3. The API container applies the initial Alembic migration before starting.
+
 4. Check the API:
    - `http://127.0.0.1:8000/`
    - `http://127.0.0.1:8000/api/v1/health/live`
@@ -41,5 +43,5 @@ The current entities are an initial schema proposal and must be reviewed before 
 
 - Do not use real personal, health, or assessment data in this development environment.
 - The Compose credentials are local-only defaults, not production secrets.
-- Database schema migrations, authentication, audit logging, and production security hardening are required before operational use.
+- Initial database migrations are included and applied automatically when the API container starts. Authentication, authorization, audit logging, backups, retention policies, and production security hardening are still required before operational use.
 - This foundation does not alter the current GitHub Pages workflow or published dashboard.
