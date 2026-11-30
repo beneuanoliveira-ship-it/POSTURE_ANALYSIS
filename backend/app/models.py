@@ -63,6 +63,12 @@ class SharingScope(str, enum.Enum):
     READ_DETAILED = "READ_DETAILED"
 
 
+class StudentAuthorityType(str, enum.Enum):
+    STUDENT = "STUDENT"
+    LEGAL_GUARDIAN = "LEGAL_GUARDIAN"
+    LEGALLY_AUTHORIZED_REPRESENTATIVE = "LEGALLY_AUTHORIZED_REPRESENTATIVE"
+
+
 class User(Base):
     __tablename__ = "users"
     __table_args__ = (UniqueConstraint("identity_provider", "provider_subject", name="uq_user_external_identity"),)
@@ -231,4 +237,22 @@ class AuditEvent(Base):
     resource_type: Mapped[str] = mapped_column(String(80), nullable=False)
     resource_id: Mapped[uuid.UUID | None] = mapped_column(Uuid(as_uuid=True))
     metadata_minimal: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class StudentIdentityAccess(Base):
+    __tablename__ = "student_identity_access"
+    __table_args__ = (
+        UniqueConstraint("student_id", "user_id", name="uq_student_identity_user"),
+        Index("ix_student_identity_user_status", "user_id", "status"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    student_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("students.id", ondelete="RESTRICT"), nullable=False)
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
+    authority_type: Mapped[StudentAuthorityType] = mapped_column(Enum(StudentAuthorityType, name="student_authority_type"), nullable=False)
+    status: Mapped[RecordStatus] = mapped_column(Enum(RecordStatus, name="student_identity_status"), default=RecordStatus.ACTIVE, nullable=False)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    evidence_reference: Mapped[str | None] = mapped_column(String(500))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
