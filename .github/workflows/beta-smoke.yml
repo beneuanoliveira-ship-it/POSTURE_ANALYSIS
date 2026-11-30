@@ -90,5 +90,6 @@ jobs:
           grep -q "Anamnese inicial do aluno" app.html
           grep -q "function renderAnamnesisReview(s)" app.html
           grep -q "function saveAnamnesisReview(id)" app.html
+          grep -q "review-protocol" app.html
           grep -q "Revisão da anamnese" app.html
           grep -q "Registrar uma revisão não significa liberar" app.html
