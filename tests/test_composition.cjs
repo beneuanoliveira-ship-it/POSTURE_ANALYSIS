@@ -91,3 +91,25 @@ test('bioimpedância sinaliza ausência de condições pré-teste', () => {
   });
   assert.ok(result.flags.some(flag => /condições pré-teste/i.test(flag)));
 });
+
+test('Jackson & Pollock 7 dobras masculino usa sete medidas e coeficientes publicados', () => {
+  const values = [10, 8, 12, 14, 16, 11, 18];
+  const sum = values.reduce((a, b) => a + b, 0);
+  const age = 25;
+  const density = 1.112 - 0.00043499 * sum + 0.00000055 * sum * sum - 0.00028826 * age;
+  const result = calc('male', age, 'jp7', values);
+  assert.equal(result.sum, sum);
+  assert.ok(Math.abs(result.bd - density) < 1e-12);
+  assert.ok(Math.abs(result.bf - (495 / density - 450)) < 1e-10);
+});
+
+test('Jackson, Pollock & Ward 7 dobras feminino usa coeficientes específicos', () => {
+  const values = [10, 8, 12, 14, 16, 11, 18];
+  const sum = values.reduce((a, b) => a + b, 0);
+  const age = 30;
+  const density = 1.097 - 0.00046971 * sum + 0.00000056 * sum * sum - 0.00012828 * age;
+  const result = calc('female', age, 'jp7', values);
+  assert.equal(result.sum, sum);
+  assert.ok(Math.abs(result.bd - density) < 1e-12);
+  assert.ok(Math.abs(result.bf - (495 / density - 450)) < 1e-10);
+});
