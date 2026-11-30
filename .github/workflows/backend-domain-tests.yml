@@ -5,6 +5,7 @@ on:
     branches:
       - backend/shared-history-domain-v1
       - backend/postgres-migrations-v1
+      - backend/postgres-rls-v1
   pull_request:
     branches:
       - main
