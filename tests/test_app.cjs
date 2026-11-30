@@ -38,3 +38,17 @@ test('histórico de alterações permite restaurar versões com confirmação', 
   assert.ok(html.includes('Estado substituído por restauração de versão anterior'));
   assert.ok(html.includes('Informe o nome do profissional que está restaurando esta versão'));
 });
+
+
+test('jornada do aluno salva a anamnese sem exigir resultado e não mescla pessoas pelo nome', () => {
+  const html = fs.readFileSync('aluno.html', 'utf8');
+  const start = html.indexOf('<script>');
+  const end = html.indexOf('</script>', start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  assert.doesNotThrow(() => new vm.Script(html.slice(start + 8, end), { filename: 'student-intake-inline.js' }));
+  for (const feature of ['function finishIntake()', 'function persistStudentRecord(profile,assessment=null)', 'Concluir cadastro sem resultados', 'identidade não verificada', 'localStorage.setItem(key,JSON.stringify(db))']) {
+    assert.ok(html.includes(feature), 'Recurso ausente na jornada: ' + feature);
+  }
+  assert.ok(!html.includes("db.students.find(s=>s.name===name)"), 'Cadastros não devem ser mesclados apenas pelo nome');
+});
