@@ -146,6 +146,8 @@ jobs:
           grep -q "Concluir cadastro sem resultados" aluno.html
           grep -q "function persistStudentRecord(profile,assessment=null)" aluno.html
           grep -q "function restoreAssessmentVersion(id,index)" app.html
+          grep -q "Histórico de revisões" app.html
+          grep -q "if(!reviewer)" app.html
           grep -q "Restaurar esta versão" app.html
           grep -q "Estado substituído por restauração de versão anterior" app.html
           grep -q "Consultar versão anterior" app.html
