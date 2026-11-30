@@ -143,6 +143,8 @@ jobs:
           grep -q "assessmentDetails(x.previousRecord" app.html
           grep -q "assessmentFieldLabel(key)" app.html
           grep -q "function finishIntake()" aluno.html
+          grep -q "Cadastro pela jornada do aluno" app.html
+          grep -q "Cadastro profissional" app.html
           grep -q "Concluir cadastro sem resultados" aluno.html
           grep -q "function persistStudentRecord(profile,assessment=null)" aluno.html
           grep -q "function restoreAssessmentVersion(id,index)" app.html
