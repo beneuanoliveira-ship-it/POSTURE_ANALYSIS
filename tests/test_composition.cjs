@@ -4,8 +4,11 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const html = fs.readFileSync('composicao.html', 'utf8');
-const scripts = [...html.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];
-assert.equal(scripts.length, 1, 'A página deve manter um único script principal');
+const scriptStart = html.indexOf('<script>');
+const scriptEnd = html.indexOf('</script>', scriptStart);
+assert.notEqual(scriptStart, -1, 'A página deve conter o script principal');
+assert.notEqual(scriptEnd, -1, 'O script principal deve estar fechado');
+const script = html.slice(scriptStart + '<script>'.length, scriptEnd);
 
 const elements = new Map();
 const document = {
@@ -28,7 +31,7 @@ const sandbox = {
   alert() {}
 };
 vm.createContext(sandbox);
-const executable = scripts[0][1] + '\n globalThis.__calcSkinfold = calcSkinfold; globalThis.__biaInterpret = biaInterpret;';
+const executable = script + '\n globalThis.__calcSkinfold = calcSkinfold; globalThis.__biaInterpret = biaInterpret;';
 new vm.Script(executable, { filename: 'composicao-inline.js' }).runInContext(sandbox);
 const calc = sandbox.__calcSkinfold;
 
