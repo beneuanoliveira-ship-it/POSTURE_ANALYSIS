@@ -6,11 +6,13 @@ on:
       - backend/shared-history-domain-v1
       - backend/postgres-migrations-v1
       - backend/postgres-rls-v1
+      - backend/consented-history-read-v1
   pull_request:
     branches:
       - main
       - backend/shared-history-domain-v1
       - backend/postgres-migrations-v1
+      - backend/postgres-rls-v1
     paths:
       - "backend/**"
       - ".github/workflows/backend-domain-tests.yml"
