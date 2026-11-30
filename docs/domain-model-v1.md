@@ -27,29 +27,35 @@ Vínculo entre usuário e organização, com papel (OWNER, ADMIN, PROFESSIONAL, 
 ### ProfessionalProfile
 Perfil profissional associado a um usuário, com nome de exibição e campos profissionais opcionais. Não armazenar registro profissional (CREF) sem finalidade e política de validação definidas.
 
-### Student
-Cadastro mínimo dentro de uma organização. Campos iniciais: UUID, organização, nome, data de nascimento opcional (preferir idade derivada apenas quando necessária), sexo biológico somente quando indispensável a uma equação e com justificativa, observações restritas e timestamps. Não coletar CPF/endereço/telefone por padrão. Identidade do aluno não é a conta de acesso.
+### Student e StudentOrganizationLink
+Student representa a identidade canônica do aluno. StudentOrganizationLink representa o vínculo do aluno com cada organização e permite que cada organização mantenha sua relação operacional sem duplicar automaticamente a identidade. Campos pessoais devem ser mínimos: nome, data de nascimento opcional (preferir idade derivada apenas quando necessária), sexo biológico somente quando indispensável a uma equação e com justificativa. Não coletar CPF/endereço/telefone por padrão. Identidade do aluno não é a conta de acesso.
 
 ### Assessment
-Registro de uma sessão de avaliação, ligado por chaves compostas à organização, ao aluno e ao membro responsável. Modalidades de primeira classe: POSTURAL, BODY_COMPOSITION, CARDIORESPIRATORY. Estado: DRAFT, IN_REVIEW, COMPLETED, VOIDED. Guarda protocolo e versão, data/hora com fuso, avaliador, equipamento/contexto, versão do esquema de entrada e dados brutos originais. Correções em avaliações concluídas geram revisão/registro auditável.
+Registro de uma sessão de avaliação, ligado por chaves compostas à organização que realizou a avaliação, ao aluno canônico, ao vínculo organizacional e ao membro responsável. Modalidades de primeira classe: POSTURAL, BODY_COMPOSITION, CARDIORESPIRATORY. Estado: DRAFT, IN_REVIEW, COMPLETED, VOIDED. Guarda protocolo e versão, data/hora com fuso, avaliador, equipamento/contexto, versão do esquema de entrada e dados brutos originais. A organização destinatária pode consultar registros de outra organização somente por autorização ativa; nunca assume a propriedade nem edita o registro original. Correções em avaliações concluídas geram revisão/registro auditável.
 
 ### AssessmentResult
 Um registro por variável/resultado, ligado à avaliação. Campos: código estável da variável, rótulo, valor numérico/textual/estruturado, unidade UCUM ou unidade explicitamente definida, origem (MEASURED, CALCULATED, ESTIMATED, OBSERVED, CLASSIFIED), método/equação e versão quando aplicável, equipamento/modelo quando aplicável, metadados de qualidade e referência ao resultado de origem se derivado. Uma mesma avaliação pode conter valores medidos e calculados.
 
+### StudentDataSharingAuthorization
+Autorização direcional entre organização de origem e destinatária, ligada ao aluno canônico. Registra finalidade, categorias de dados, nível de detalhe, quem autorizou (aluno/representante), versão do texto, instante, validade, revogação e referência privada da evidência. Uma autorização não é um booleano genérico e não substitui a avaliação da base legal da LGPD. A organização destinatária precisa aceitar o convite antes de qualquer acesso. No v1, o acesso é somente leitura; exportação e anexos permanecem bloqueados.
+
 ### AuditEvent
-Evento append-only para ações relevantes (criação, alteração, revisão, exportação, arquivamento, mudança de permissão). Registra organização, ator, ação, tipo/ID do recurso, instante e diff mínimo. Evitar copiar dados sensíveis para o log.
+Evento append-only para ações relevantes (criação, alteração, revisão, convite, confirmação, aceitação, consulta sensível, revogação, expiração, arquivamento e mudança de permissão). Registra organização, ator, ação, tipo/ID do recurso, instante e diff mínimo. Evitar copiar dados sensíveis para o log.
 
 ## Regras de integridade obrigatórias
 1. Toda avaliação pertence a uma organização e a um aluno dessa mesma organização.
 2. O profissional/usuário responsável deve ter associação ativa com a organização no momento da ação.
-3. Leituras e escritas filtram pela organização obtida da identidade autenticada, nunca por organization_id arbitrário enviado pelo cliente sem autorização.
-4. Chaves estrangeiras compostas impedem associar avaliação a aluno de outro tenant.
-5. Resultado derivado preserva método, versão, entradas relevantes e unidade.
-6. Valores numéricos não são armazenados sem unidade quando a variável exigir unidade.
-7. Dados brutos importados são preservados separadamente do resultado normalizado.
-8. Avaliações concluídas não são editadas sem gerar revisão/auditoria.
-9. Arquivamento não apaga a trilha de auditoria.
-10. A API valida payload por modalidade e versão de esquema.
+3. Acesso cross-organization exige StudentDataSharingAuthorization ativa, não expirada, para o aluno, origem, destinatária, finalidade, categoria e escopo solicitados, além de membership ativo do usuário na organização destinatária.
+4. Revogação bloqueia novas consultas imediatamente e invalida caches; não apaga avaliações originais nem auditoria.
+5. A autorização é direcional: não cria acesso recíproco.
+6. Leituras e escritas filtram pela organização obtida da identidade autenticada, nunca por organization_id arbitrário enviado pelo cliente sem autorização.
+7. Chaves estrangeiras compostas impedem associar avaliação a aluno sem vínculo válido com o tenant.
+8. Resultado derivado preserva método, versão, entradas relevantes e unidade.
+9. Valores numéricos não são armazenados sem unidade quando a variável exigir unidade.
+10. Dados brutos importados são preservados separadamente do resultado normalizado.
+11. Avaliações concluídas não são editadas sem gerar revisão/auditoria.
+12. Arquivamento não apaga a trilha de auditoria.
+13. A API valida payload por modalidade e versão de esquema.
 
 ## Separação científica
 - API e banco armazenam dados e proveniência; não definem equações científicas.
@@ -78,7 +84,7 @@ Evento append-only para ações relevantes (criação, alteração, revisão, ex
 
 ## Decisões deliberadamente adiadas
 - Provedor de autenticação: manter interface compatível com OIDC/OAuth2; escolher provedor antes de login real.
-- Compartilhamento de aluno entre organizações: não suportado no v1.
+- Escopo de compartilhamento entre organizações: direcional, somente leitura, limitado por finalidade/categoria/prazo e revogável; conforme a política em docs/consented-cross-organization-sharing.md.
 - Campos pessoais opcionais e retenção: definir em análise de finalidade e LGPD antes do CRUD de produção.
 - Unidades e códigos de variáveis: adotar vocabulário controlado por módulo, preferencialmente UCUM para unidades, antes de publicar payloads científicos.
 - Equações e classificações: cada módulo terá sua própria revisão científica e versionamento.
