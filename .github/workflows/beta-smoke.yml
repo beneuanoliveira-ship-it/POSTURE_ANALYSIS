@@ -10,6 +10,7 @@ on:
       - "piloto.html"
       - "vo2-dashboard.html"
       - "aluno.html"
+      - "tests/**"
       - ".github/workflows/beta-smoke.yml"
   push:
     branches: ["release/beta-preview-v0.1"]
