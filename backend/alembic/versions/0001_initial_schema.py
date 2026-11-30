@@ -12,9 +12,9 @@ down_revision = None
 branch_labels = None
 depends_on = None
 
-assessment_modality = sa.Enum("POSTURAL", "CARDIORESPIRATORY", name="assessment_modality")
-assessment_status = sa.Enum("DRAFT", "IN_REVIEW", "COMPLETED", "VOIDED", name="assessment_status")
-result_origin = sa.Enum("MEASURED", "CALCULATED", "ESTIMATED", name="result_origin")
+assessment_modality = sa.Enum("POSTURAL", "CARDIORESPIRATORY", name="assessment_modality", create_type=False)
+assessment_status = sa.Enum("DRAFT", "IN_REVIEW", "COMPLETED", "VOIDED", name="assessment_status", create_type=False)
+result_origin = sa.Enum("MEASURED", "CALCULATED", "ESTIMATED", name="result_origin", create_type=False)
 
 
 def upgrade() -> None:
