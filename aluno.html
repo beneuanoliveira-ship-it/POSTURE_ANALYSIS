@@ -65,7 +65,7 @@ const $=id=>document.getElementById(id);
 function go(n){for(let i=1;i<=6;i++)$('page'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=6;i++){$('s'+i).classList.toggle('active',i===n);$('s'+i).classList.toggle('done',i<n)}window.scrollTo({top:0,behavior:'smooth'})}
 function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
 function validateProfile(){
- if(!$('name').value.trim()||!$('age').value||!$('sex').value){alert('Preencha a identificação fictícia, idade e sexo de referência antes de continuar.');return}
+ const age=Number($('age').value);if(!$('name').value.trim()||!age||age<12||age>100||!$('sex').value){alert('Preencha a identificação fictícia, uma idade entre 12 e 100 anos e o sexo de referência antes de continuar.');return}
  go(2);
 }
 function validateAnamnesis(){
