@@ -10,7 +10,7 @@ Objetivo da próxima fase: substituir gradualmente o armazenamento local por uma
 
 ## 2. Recomendação técnica
 
-Arquitetura recomendada: **PostgreSQL + API autenticada + controle de acesso no servidor**. Supabase é um candidato prático para este projeto por reunir PostgreSQL, autenticação e políticas de Row Level Security (RLS), mas a escolha ainda precisa ser confirmada antes de criar projeto, credenciais ou integração.
+Arquitetura recomendada: **PostgreSQL + API autenticada + controle de acesso no servidor**. Supabase/PostgreSQL foi adotado como alvo técnico da preparação do backend. A migration inicial e as instruções de desenvolvimento estão em [supabase/](../supabase/README.md). Nenhum projeto remoto foi criado ou conectado; a migration ainda precisa ser aplicada e testada em ambiente descartável antes de qualquer uso.
 
 O frontend não deve acessar tabelas sensíveis com uma chave privilegiada. Chaves administrativas/service-role nunca podem ser incluídas em HTML, JavaScript público, repositório ou variáveis expostas ao navegador. Operações administrativas e validações críticas devem ocorrer no servidor.
 
