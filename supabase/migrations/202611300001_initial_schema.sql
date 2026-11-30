@@ -87,17 +87,20 @@ create table public.anamneses (
   answers jsonb not null check (jsonb_typeof(answers) = 'object'),
   submitted_by uuid not null references auth.users(id),
   submitted_at timestamptz not null default now(),
-  supersedes_id uuid references public.anamneses(id) on delete restrict,
+  supersedes_id uuid,
   unique (organization_id, student_id, version),
+  unique (organization_id, student_id, id),
   foreign key (organization_id, student_id)
-    references public.students(organization_id, id) on delete restrict
+    references public.students(organization_id, id) on delete restrict,
+  foreign key (organization_id, student_id, supersedes_id)
+    references public.anamneses(organization_id, student_id, id) on delete restrict
 );
 
 create table public.anamnesis_reviews (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null,
   student_id uuid not null,
-  anamnesis_id uuid not null references public.anamneses(id) on delete restrict,
+  anamnesis_id uuid not null,
   status public.anamnesis_review_status not null,
   notes text not null default '',
   considered_protocols jsonb not null default '[]'::jsonb
@@ -105,7 +108,9 @@ create table public.anamnesis_reviews (
   reviewer_user_id uuid not null references auth.users(id),
   reviewed_at timestamptz not null default now(),
   foreign key (organization_id, student_id)
-    references public.students(organization_id, id) on delete restrict
+    references public.students(organization_id, id) on delete restrict,
+  foreign key (organization_id, student_id, anamnesis_id)
+    references public.anamneses(organization_id, student_id, id) on delete restrict
 );
 
 create table public.assessments (
@@ -124,6 +129,7 @@ create table public.assessments (
   created_by uuid not null references auth.users(id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
+  unique (organization_id, id),
   foreign key (organization_id, student_id)
     references public.students(organization_id, id) on delete restrict
 );
@@ -131,14 +137,16 @@ create table public.assessments (
 create table public.assessment_revisions (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null,
-  assessment_id uuid not null references public.assessments(id) on delete restrict,
+  assessment_id uuid not null,
   revision_number integer not null check (revision_number > 0),
   snapshot jsonb not null check (jsonb_typeof(snapshot) = 'object'),
   change_reason text not null,
   changed_by uuid not null references auth.users(id),
   changed_at timestamptz not null default now(),
   unique (assessment_id, revision_number),
-  foreign key (organization_id) references public.organizations(id) on delete restrict
+  foreign key (organization_id) references public.organizations(id) on delete restrict,
+  foreign key (organization_id, assessment_id)
+    references public.assessments(organization_id, id) on delete restrict
 );
 
 -- Security-definer helpers avoid recursive RLS evaluation across membership/assignment policies.
