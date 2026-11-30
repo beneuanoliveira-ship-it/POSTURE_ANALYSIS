@@ -47,3 +47,9 @@ Esses itens são avisos, não erros impeditivos: o profissional pode retornar ao
 ## Painel de qualidade por aluno — desenvolvimento
 
 O perfil do aluno passou a apresentar um resumo documental das avaliações vinculadas: total de registros, registros com avisos salvos, quantidade de avisos, registros antigos sem metadados de checagem e distribuição dos avisos por modalidade. Cada pendência permite abrir diretamente os detalhes da avaliação correspondente. O painel não atribui pontuação ou classificação de risco e não declara que registros sem avisos sejam válidos; ele apenas organiza os alertas gerados pelo checklist pré-salvamento. Registros antigos sem o campo de checagem são identificados separadamente, sem serem classificados como aprovados ou reprovados.
+
+## Edição de avaliações e histórico de alterações — desenvolvimento
+
+No perfil do aluno, cada avaliação permite editar título, data/hora, origem, resumo e dados técnicos em JSON. A gravação exige o nome do profissional responsável pela alteração e preserva uma cópia do estado anterior em `changeHistory`, com data/hora e responsável. A versão anterior é mantida no armazenamento local do navegador e acompanha a exportação de backup. A edição não altera o aluno vinculado nem a modalidade do registro.
+
+Limitações importantes: esse histórico é funcional, mas não é uma trilha de auditoria inviolável. Como os dados ficam em localStorage, podem ser alterados ou apagados no próprio navegador; não há autenticação, identidade verificada, assinatura eletrônica, sincronização entre dispositivos nem controle de permissões. A edição dos dados técnicos é avançada e exige JSON válido. Antes de uso com dados reais, será necessário backend com autenticação, autorização e auditoria no servidor.
