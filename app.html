@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>POSTURE_ANALYSIS | Plataforma</title>
+<title>POSTURE_ANALYSIS | Beta 0.1</title>
 <meta name="description" content="Plataforma integrada para registro e acompanhamento de avaliações físicas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +75,7 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
  <div class="sidefoot">Ambiente demonstrativo<br>Dados salvos neste navegador</div>
 </aside>
 <main class="main">
- <header class="top"><div class="crumb">POSTURE_ANALYSIS / <b id="crumb">Visão geral</b></div><span class="tag">MODO DEMONSTRAÇÃO</span></header>
+ <header class="top"><div class="crumb">POSTURE_ANALYSIS / <b id="crumb">Visão geral</b></div><span class="tag">BETA 0.1 · AMBIENTE LOCAL</span></header>
  <div class="content">
   <section id="view-overview">
    <div class="heading"><div><div class="eyebrow">CENTRO DE AVALIAÇÃO</div><h1>Visão geral</h1><p>Gerencie alunos e acompanhe avaliações posturais e cardiorrespiratórias em um único histórico.</p></div><div class="toolbar"><button class="btn primary" onclick="show('students')">＋ Cadastrar aluno</button></div></div>
@@ -85,7 +85,7 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
     <div class="stat"><small>POSTURAIS</small><b id="stat-postural">0</b></div>
     <div class="stat"><small>CARDIORRESPIRATÓRIAS</small><b id="stat-cardio">0</b></div>
    </div>
-   <div class="notice"><b>Importante:</b> esta versão é um MVP demonstrativo. Os dados ficam armazenados localmente no navegador deste dispositivo. Não use dados pessoais ou de saúde reais nem considere os resultados como diagnóstico. A sincronização entre profissionais, autenticação e armazenamento seguro serão implementados antes do uso operacional.</div>
+   <div class="notice"><b>Beta 0.1 — ambiente de testes:</b> cadastros, avaliações e relatórios funcionam neste navegador e ficam somente neste dispositivo. <b>Use exclusivamente dados fictícios.</b> Não há login, sincronização, banco de dados em nuvem ou controle de acesso. Não insira nomes, datas de nascimento, imagens ou informações reais de saúde. Os registros e estimativas não constituem diagnóstico nem substituem avaliação profissional.</div>
    <div class="panel"><div class="panelhead"><div><h2>Atividade recente</h2><p>Últimos registros de avaliação</p></div><button class="btn" onclick="show('students')">Ver alunos</button></div><div id="recent"></div></div>
   </section>
   <section id="view-students" class="hidden">
@@ -128,7 +128,7 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
     <div class="wide actions"><button type="button" class="btn" onclick="show('students')">Cancelar</button><button class="btn primary">Salvar avaliação cardiorrespiratória</button></div>
    </form></div>
   </section>
-  <div class="actions" style="justify-content:space-between;margin-top:20px"><span class="muted" style="font-size:9px">POSTURE_ANALYSIS · MVP funcional local · relatórios e evolução</span><div class="toolbar"><button class="btn" onclick="exportData()">Exportar backup JSON</button><button class="btn" onclick="document.getElementById('import-file').click()">Importar backup</button><input id="import-file" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></div>
+  <div class="actions" style="justify-content:space-between;margin-top:20px"><span class="muted" style="font-size:9px">POSTURE_ANALYSIS · BETA 0.1 · armazenamento local</span><div class="toolbar"><button class="btn" onclick="exportData()">Exportar backup JSON</button><button class="btn" onclick="document.getElementById('import-file').click()">Importar backup</button><input id="import-file" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></div>
  </div>
 </main>
 </div>
@@ -136,8 +136,24 @@ body{font-family:'DM Sans',Inter,system-ui,sans-serif;background:radial-gradient
 <script>
 const KEY='posture_analysis_mvp_v1';
 let db=loadDB(), selectedStudent=null;
-function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{students:[],assessments:[]}}catch(e){return{students:[],assessments:[]}}}
-function saveDB(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function emptyDB(){return{students:[],assessments:[]}}
+function isValidDB(value){
+ if(!value||typeof value!=='object'||!Array.isArray(value.students)||!Array.isArray(value.assessments))return false;
+ const ids=new Set();
+ for(const student of value.students){
+  if(!student||typeof student!=='object'||typeof student.id!=='string'||!student.id||typeof student.name!=='string'||!student.name.trim())return false;
+  if(ids.has(student.id))return false;ids.add(student.id);
+  if(student.dob!==undefined&&typeof student.dob!=='string')return false;
+  if(student.notes!==undefined&&typeof student.notes!=='string')return false;
+ }
+ for(const item of value.assessments){
+  if(!item||typeof item!=='object'||typeof item.id!=='string'||typeof item.studentId!=='string'||!ids.has(item.studentId)||typeof item.modality!=='string'||typeof item.title!=='string'||typeof item.date!=='string')return false;
+  if(item.data!==undefined&&(!item.data||typeof item.data!=='object'||Array.isArray(item.data)))return false;
+ }
+ return true;
+}
+function loadDB(){try{const raw=localStorage.getItem(KEY);if(!raw)return emptyDB();const parsed=JSON.parse(raw);return isValidDB(parsed)?parsed:emptyDB()}catch(e){return emptyDB()}}
+function saveDB(){try{localStorage.setItem(KEY,JSON.stringify(db));renderAll()}catch(e){toast('Não foi possível salvar. Exporte um backup e libere espaço no navegador.')}}
 function uid(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))}
 function dateNow(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
 function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2600)}
@@ -162,8 +178,9 @@ function renderComparableTrends(id){let arr=db.assessments.filter(a=>a.studentId
 function deleteAssessment(id){if(!confirm('Excluir este registro de avaliação?'))return;db.assessments=db.assessments.filter(a=>a.id!==id);saveDB();if(selectedStudent)openStudent(selectedStudent);toast('Registro excluído')}
 function renderAll(){document.getElementById('stat-students').textContent=db.students.length;document.getElementById('stat-assessments').textContent=db.assessments.length;document.getElementById('stat-postural').textContent=db.assessments.filter(a=>a.modality==='postural').length;document.getElementById('stat-cardio').textContent=db.assessments.filter(a=>a.modality==='cardio').length;let recent=db.assessments.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);document.getElementById('recent').innerHTML=recent.length?recent.map(a=>{let s=db.students.find(x=>x.id===a.studentId);return '<div class="historyitem"><div><b>'+esc(s?.name||'Aluno removido')+' · '+esc(a.title)+'</b><small>'+esc(a.modality==='postural'?'Postural':a.modality==='composition'?'Composição corporal':'Cardiorrespiratória')+' · '+fmtDateTime(a.date)+'</small></div><span class="badge">'+esc(a.origin||'Registro')+'</span></div>'}).join(''):'<div class="empty">Nenhuma avaliação registrada ainda.</div>';renderStudents()}
 function fmtDate(d){if(!d)return '—';let p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'—'}function fmtDateTime(d){if(!d)return '—';let x=new Date(d);return isNaN(x)?d:x.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportData(){let blob=new Blob([JSON.stringify({schema:'posture-analysis-mvp-v1',exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='posture-analysis-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exportado')}
-function importData(e){let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.students)||!Array.isArray(x.assessments))throw Error();if(!confirm('A importação substituirá os dados atualmente salvos neste navegador. Continuar?'))return;db={students:x.students,assessments:x.assessments};saveDB();toast('Backup importado')}catch(err){alert('Arquivo inválido ou incompatível.')}e.target.value=''};reader.readAsText(f)}
+function exportData(){let blob=new Blob([JSON.stringify({schema:'posture-analysis-mvp-v1',exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='posture-analysis-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup exportado')}
+function importData(e){let f=e.target.files[0];if(!f)return;if(f.size>2*1024*1024){alert('O arquivo ultrapassa o limite de 2 MB desta versão beta.');e.target.value='';return}let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!isValidDB(x))throw Error('Estrutura inválida');if(!confirm('A importação substituirá os dados atualmente salvos neste navegador. Continuar?'))return;db={students:x.students,assessments:x.assessments};saveDB();toast('Backup importado')}catch(err){alert('Arquivo inválido ou incompatível. Os dados atuais foram preservados.')}e.target.value=''};reader.readAsText(f)}
+function clearLocalData(){if(!confirm('Isso apagará todos os alunos e registros salvos neste navegador. Exporte um backup antes, se precisar. Deseja continuar?'))return;db=emptyDB();selectedStudent=null;try{localStorage.removeItem(KEY)}catch(e){}document.getElementById('student-form-panel').classList.add('hidden');document.getElementById('student-detail').classList.add('hidden');renderAll();show('overview');toast('Dados locais removidos')}
 renderAll();
 </script>
 </body></html>
