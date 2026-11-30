@@ -119,3 +119,8 @@ jobs:
           grep -q "Protocolo/método não descrito" app.html
           grep -q "Nenhum resultado numérico foi informado" app.html
           grep -q "Condições pré-teste não descritas" composicao.html
+          grep -q "Qualidade do registro" app.html
+          grep -q "qualityWarnings" app.html
+          grep -q "quality-warning" composicao.html
+          grep -q "qualityWarnings" composicao.html
+          grep -q "Salvo com " composicao.html
