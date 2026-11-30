@@ -9,6 +9,7 @@ on:
       - "composicao.html"
       - "piloto.html"
       - "vo2-dashboard.html"
+      - "aluno.html"
       - ".github/workflows/beta-smoke.yml"
   push:
     branches: ["release/beta-preview-v0.1"]
@@ -18,6 +19,7 @@ on:
       - "composicao.html"
       - "piloto.html"
       - "vo2-dashboard.html"
+      - "aluno.html"
       - ".github/workflows/beta-smoke.yml"
 
 permissions:
@@ -57,7 +59,7 @@ jobs:
                       self.items.append("".join(self.current))
                       self.capture = False
 
-          pages = ["index.html", "app.html", "composicao.html", "piloto.html", "vo2-dashboard.html"]
+          pages = ["index.html", "app.html", "composicao.html", "piloto.html", "vo2-dashboard.html", "aluno.html"]
           for page in pages:
               parser = Scripts()
               parser.feed(Path(page).read_text(encoding="utf-8"))
@@ -73,3 +75,6 @@ jobs:
           grep -q "BETA 0.1" app.html
           grep -q "Use exclusivamente dados fictícios" app.html
           grep -q "Acessar plataforma" index.html
+          grep -q "Não informe dados pessoais ou de saúde reais" aluno.html
+          grep -q "Responda à pergunta de triagem" aluno.html
+          grep -q "Revisão profissional necessária" aluno.html
