@@ -67,3 +67,10 @@ test('edição dos dados administrativos preserva anamnese e revisão profission
   assert.ok(html.includes('existing=id?db.students.find(s=>s.id===id):null'));
   assert.ok(html.includes('...(existing||{})'));
 });
+
+
+test('lista de alunos distingue cadastros iniciados pelo aluno dos cadastros profissionais', () => {
+  const html = fs.readFileSync('app.html', 'utf8');
+  assert.ok(html.includes('Cadastro pela jornada do aluno'));
+  assert.ok(html.includes('Cadastro profissional'));
+});
