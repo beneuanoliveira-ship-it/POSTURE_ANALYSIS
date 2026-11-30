@@ -52,3 +52,11 @@ test('jornada do aluno salva a anamnese sem exigir resultado e não mescla pesso
   }
   assert.ok(!html.includes("db.students.find(s=>s.name===name)"), 'Cadastros não devem ser mesclados apenas pelo nome');
 });
+
+
+test('revisão da anamnese exige responsável e mantém histórico de revisões', () => {
+  const html = fs.readFileSync('app.html', 'utf8');
+  assert.ok(html.includes("if(!reviewer){toast('Informe o profissional responsável por esta revisão.');return}"));
+  assert.ok(html.includes('history.push({status:previous.status'));
+  assert.ok(html.includes('Histórico de revisões'));
+});
