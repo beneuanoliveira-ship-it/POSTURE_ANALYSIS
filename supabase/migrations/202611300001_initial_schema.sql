@@ -164,7 +164,7 @@ returns uuid
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $org$
 declare
   v_org_id uuid;
 begin
@@ -184,7 +184,7 @@ begin
 
   return v_org_id;
 end;
-$;
+$org$;
 
 create or replace function public.can_access_student(p_org_id uuid, p_student_id uuid)
 returns boolean
