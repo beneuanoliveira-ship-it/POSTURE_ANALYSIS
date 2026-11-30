@@ -104,3 +104,11 @@ jobs:
           grep -q "d.method&&d.formula&&d.sex" composicao.html
           grep -q "d.device&&d.model&&d.tech&&d.config&&d.sex" composicao.html
           grep -q "Equação: " composicao.html
+          grep -q 'id="postural-evaluator" required' app.html
+          grep -q 'id="cardio-evaluator" required' app.html
+          grep -q "evaluator:document.getElementById('postural-evaluator')" app.html
+          grep -q "evaluator:document.getElementById('cardio-evaluator')" app.html
+          grep -q 'id="skPro" required' composicao.html
+          grep -q 'id="biaProfessional" required' composicao.html
+          grep -q "professional:\$('biaProfessional').value.trim()" composicao.html
+          grep -q "evaluator:'Profissional responsável'" app.html
