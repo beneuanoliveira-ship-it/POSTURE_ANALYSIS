@@ -124,3 +124,11 @@ jobs:
           grep -q "quality-warning" composicao.html
           grep -q "qualityWarnings" composicao.html
           grep -q "Salvo com " composicao.html
+          grep -q "function qualitySummary(records)" app.html
+          grep -q "function renderQualityPanel(records)" app.html
+          grep -q "Pendências de qualidade documental" app.html
+          grep -q "Ver registro" app.html
+          grep -q "quality-record-" app.html
+          grep -q "Postural:" app.html
+          grep -q "Cardiorrespiratória:" app.html
+          grep -q "Composição:" app.html
