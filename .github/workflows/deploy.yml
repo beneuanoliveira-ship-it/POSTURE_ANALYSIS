@@ -1,7 +1,7 @@
 name: Deploy POSTURE ANALYSIS to GitHub Pages
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "feature/student-onboarding-anamnesis"]
   workflow_dispatch:
 permissions:
   contents: read
