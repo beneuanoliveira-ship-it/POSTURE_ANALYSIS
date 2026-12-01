@@ -74,7 +74,7 @@ close(r.averageSpeedKmh,12);
 
 reset('Corrida 1,5 milha');
 elements['cardio-time-min'].value='12';
-elements['cardio-pace'].value='5:00';
+elements['cardio-pace'].value='6:00';
 assert.equal(context.cardioEstimate(),null,'conflicting time and pace must be rejected');
 
 console.log('OK: 8 cardio estimation scenarios passed');
