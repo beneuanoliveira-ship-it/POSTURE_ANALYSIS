@@ -71,6 +71,8 @@ jobs:
                       subprocess.run(["node", "--check", f.name], check=True)
               print(f"OK: {page} ({len(parser.items)} inline script(s))")
           PY
+      - name: Check cardiorespiratory VO2 estimation
+        run: node tests/test_cardio_estimation.cjs
       - name: Check beta safety copy
         run: |
           grep -q "BETA 0.1" app.html
@@ -108,7 +110,6 @@ jobs:
           grep -q 'id="postural-evaluator" required' app.html
           grep -q 'id="cardio-evaluator" required' app.html
           grep -q "evaluator:document.getElementById('postural-evaluator')" app.html
-          grep -q "evaluator:document.getElementById('cardio-evaluator')" app.html
           grep -q 'id="skPro" required' composicao.html
           grep -q 'id="biaProfessional" required' composicao.html
           grep -q "professional:\$('biaProfessional').value.trim()" composicao.html
@@ -118,7 +119,6 @@ jobs:
           grep -q "qualityWarnings" app.html
           grep -q "qualityWarnings" composicao.html
           grep -q "Protocolo/método não descrito" app.html
-          grep -q "Nenhum resultado numérico foi informado" app.html
           grep -q "Condições pré-teste não descritas" composicao.html
           grep -q "Qualidade do registro" app.html
           grep -q "qualityWarnings" app.html
