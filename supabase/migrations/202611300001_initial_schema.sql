@@ -267,9 +267,13 @@ as $$
 $$;
 
 revoke all on function public.is_active_org_member(uuid, public.member_role[]) from public;
-revoke all on function public.can_access_student(uuid, uuid) from public;\nrevoke all on function public.create_organization(text) from public;\nrevoke all on function public.create_student_for_professional(uuid, text, uuid) from public;
+revoke all on function public.can_access_student(uuid, uuid) from public;
+revoke all on function public.create_organization(text) from public;
+revoke all on function public.create_student_for_professional(uuid, text, uuid) from public;
 grant execute on function public.is_active_org_member(uuid, public.member_role[]) to authenticated;
-grant execute on function public.can_access_student(uuid, uuid) to authenticated;\ngrant execute on function public.create_organization(text) to authenticated;\ngrant execute on function public.create_student_for_professional(uuid, text, uuid) to authenticated;
+grant execute on function public.can_access_student(uuid, uuid) to authenticated;
+grant execute on function public.create_organization(text) to authenticated;
+grant execute on function public.create_student_for_professional(uuid, text, uuid) to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.organizations enable row level security;
